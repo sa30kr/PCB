@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PCB">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>try{var _t=localStorage.getItem('pcb_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=_t}catch(e){}</script>
 <title>Personal Credit Bank</title>
 <style>
 :root{
@@ -128,6 +129,53 @@ button{transition:transform .12s,filter .15s}button:hover{filter:brightness(1.05
 details>summary{transition:color .2s}
 details[open]>.tl{animation:viewIn .28s ease both}
 .loan{transition:box-shadow .2s}
+/* ---- dark theme ---- */
+:root[data-theme=dark]{--ink:#eae6da;--ink2:#b9c3c0;--mute:#8d9d9a;--bg:#0b1716;--card:#132423;--line:#243837;--okbg:#173a2a;--ok:#6fd3a0;--warnbg:#3b2f10;--warn:#f0c46a;--badbg:#44201d;--bad:#ff8f86;--infobg:#17304d;--info:#8fbcf5;color-scheme:dark}
+[data-theme=dark] .stat,[data-theme=dark] .preview{background:#0f1e1d;border-color:#243837}
+[data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea{background:#0f1e1d;border-color:#2e4644;color:var(--ink)}
+[data-theme=dark] .soft,[data-theme=dark] .seg{background:#1d3231;color:var(--ink)}
+[data-theme=dark] .seg button{color:var(--ink2)}[data-theme=dark] .seg button.on{background:#2a4745;color:#fff}
+[data-theme=dark] .loan{background:#102120}
+[data-theme=dark] .sheet,[data-theme=dark] .lockbox{background:#132423}
+[data-theme=dark] .nav{background:#0f1e1df2}
+[data-theme=dark] .nav button.on{color:var(--gold2)}
+[data-theme=dark] .menuItem{border-bottom-color:#243837}[data-theme=dark] .menuItem:active{background:#1d3231}
+[data-theme=dark] .sched td,[data-theme=dark] .hist{border-bottom-color:#243837}
+[data-theme=dark] details>summary{color:var(--gold2)}
+[data-theme=dark] .code{background:#0f1e1d}
+[data-theme=dark] .notice{color:#f0c46a}
+/* ---- printed papers (agreement, receipt, statement) ---- */
+.paper{background:#fff;color:#111;border:1px solid #d9d9d9;border-radius:8px;padding:20px 18px;font-size:13px;line-height:1.55}
+.paper h1{font-size:20px;text-align:center;margin:0;letter-spacing:1px}
+.paper .sub{text-align:center;font-size:13px;margin:2px 0 8px}
+.paper h4{margin:14px 0 6px;font-size:13px;letter-spacing:.4px;border-bottom:1px solid #999;padding-bottom:3px}
+.paper table{width:100%;border-collapse:collapse;font-size:12.5px}
+.paper td,.paper th{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top}
+.paper .cl{margin:7px 0}.paper .hi{color:#333}
+.paper .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px}
+.paper .sigrow{display:flex;gap:24px;margin-top:30px}
+.paper .sig{flex:1;text-align:center;font-size:12px}
+.paper .sig .line{border-bottom:1px solid #111;height:58px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:4px}
+.paper .sig img{max-height:56px;max-width:100%}
+.sigpad{width:100%;height:190px;background:#fff;border:2px dashed #999;border-radius:12px;touch-action:none;display:block}
+/* ---- earnings bars ---- */
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:8px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mute)}
+.bars .b i{display:block;width:100%;max-width:36px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--gold),#8f6f21);min-height:3px;transition:height .5s}
+.bars .b em{font-style:normal;font-size:10px;color:var(--ink2);margin-bottom:3px}
+.verTag{font-size:11px;font-weight:600;color:var(--mute);margin-left:6px}
+@media print{
+ @page{margin:12mm}
+ body.printing .sheet,body.printing .sheet *{color:#111!important;border-color:#bbb!important;box-shadow:none!important}
+ body.printing .sheet{background:#fff!important}
+ body.printing .paper{border:0!important;padding:0!important}
+ body.printing .paper,body.printing .paper *{background:transparent!important}
+}
+
+.sheet:focus{outline:none}
+.actgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 4px}
+.actgrid button{padding:11px 8px;font-size:13px}
+details.more{margin-top:10px}
 @media print{body.printing #app,body.printing #lock,body.printing .scrim{position:static!important;background:#fff!important}body.printing #app>*:not(#overlay),body.printing main,body.printing .top,body.printing .nav{display:none!important}body.printing .sheet{position:static!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;box-shadow:none!important;border-radius:0!important;animation:none!important}.noprint{display:none!important}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.menuItem{opacity:1!important}}
 </style>
@@ -140,7 +188,7 @@ details[open]>.tl{animation:viewIn .28s ease both}
   <input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="Enter PIN">
   <button id="unlockBtn" class="gold full">Continue</button>
   <button id="forgotLink" class="hidden" style="background:none;color:var(--info);width:100%;margin-top:6px;font-weight:650">Forgot PIN?</button>
-  <p id="lockError" class="err" role="alert"></p>
+  <p id="lockError" class="err" aria-live="polite" role="alert"></p>
   <p class="notice">You will get a recovery code to write down. Without the PIN or that code, saved data cannot be opened. Download a backup regularly from the menu.</p>
  </div>
 </section>
@@ -166,24 +214,30 @@ details[open]>.tl{animation:viewIn .28s ease both}
 <script>
 "use strict";
 const DEF_RATE=5, DEF_FEE=100, DUE_DAY=18, STORE='pcb_v2';
+const dayOf=L=>(L&&L.dueDay>=1&&L.dueDay<=28)?L.dueDay:DUE_DAY;
+const ordinal=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
 const rateOf=L=>(L.rate!=null?L.rate:DEF_RATE)/100;   /* old loans without a saved rate use 5% */
 const feeOf=()=>data.lateFee!=null?data.lateFee:DEF_FEE;
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(), dec=new TextDecoder();
 let tab='home', newType='months';
 let data=fresh();
-function fresh(){return{limit:10000,loans:[],history:[],nextId:1,defRate:5,lateFee:100,recovery:null}}
+function fresh(){return{limit:10000,loans:[],history:[],nextId:1,defRate:5,lateFee:100,recovery:null,lenderName:'',msgLang:'hi',autoLock:2,hiDigits:false}}
+
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
-const money=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});
+const toHi=s=>String(s).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
+const money=n=>{const x='₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});return data&&data.hiDigits?toHi(x):x};
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- dates (all stored as YYYY-MM-DD strings) ---------- */
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const today=()=>iso(new Date());
-const fmt=s=>parse(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const fmt=s=>{const x=parse(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});return data&&data.hiDigits?toHi(x):x};
+
 function addMonths(d,n){const x=new Date(d.getFullYear(),d.getMonth()+n,1);return x}
-const dueDate=(start,i)=>{const b=addMonths(parse(start),i);return iso(new Date(b.getFullYear(),b.getMonth(),DUE_DAY))};
+const dueDate=(start,i,day)=>{const b=addMonths(parse(start),i);return iso(new Date(b.getFullYear(),b.getMonth(),day||DUE_DAY))};
 const daysBetween=(a,b)=>Math.round((parse(b)-parse(a))/86400000);
 /* ---------- crypto (v3: master key wrapped by PIN and by recovery code) ---------- */
 let MK=null;                       /* the master key, only in memory while unlocked */
@@ -227,20 +281,32 @@ function buildSchedule(L){
   const interest=r2(L.amount*rateOf(L)*L.days/30);
   return[{no:1,due:iso(new Date(parse(L.start).getTime()+L.days*86400000)),emi:r2(L.amount+interest),interest,principal:L.amount}];
  }
- const n=L.months,R=rateOf(L),e=emiOf(L.amount,n,R);let bal=L.amount;const rows=[];
+ const n=L.months,R=rateOf(L),rows=[];
+ if(L.method==='flat'){
+  /* flat: the same interest every month on the full amount, principal split evenly */
+  const interest=r2(L.amount*R);let left=L.amount;
+  for(let i=1;i<=n;i++){
+   const principal=i===n?r2(left):r2(L.amount/n);left=r2(left-principal);
+   rows.push({no:i,due:dueDate(L.start,i,dayOf(L)),emi:r2(principal+interest),interest,principal});
+  }
+  return rows;
+ }
+ const e=emiOf(L.amount,n,R);let bal=L.amount;
  for(let i=1;i<=n;i++){
   const interest=r2(bal*R);let principal=r2(e-interest),emi=e;
   if(i===n){principal=r2(bal);emi=r2(principal+interest)}
   bal=r2(bal-principal);
-  rows.push({no:i,due:dueDate(L.start,i),emi,interest,principal});
+  rows.push({no:i,due:dueDate(L.start,i,dayOf(L)),emi,interest,principal});
  }
  return rows;
 }
+
 /* How much of each instalment has been covered, using total paid so far.
    Payments are applied to the oldest instalment first. */
-function status(L){
+const _stc=new Map();
+function statusRaw(L){
  const sch=buildSchedule(L);let pool=L.totalPaid||0;const t=today();
- const rows=sch.map(r=>{
+ return sch.map(r=>{
   const fee=(L.fees||{})[r.no]||0;const need=r2(r.emi+fee);
   const covered=Math.min(pool,need);pool=r2(pool-covered);
   let st='upcoming';
@@ -249,56 +315,70 @@ function status(L){
   else if(covered>0)st='partial';
   return{...r,fee,need,covered:r2(covered),left:r2(need-covered),st};
  });
- return rows;
 }
+/* remembered per loan state, so screens with many loans stay fast */
+function status(L){
+ const k=[L.id,L.type,L.amount,L.months||L.days,L.rate,L.dueDay,L.method||'',L.start,L.totalPaid||0,JSON.stringify(L.fees||{}),today()].join('|');
+ let r=_stc.get(k);
+ if(!r){r=statusRaw(L);if(_stc.size>400)_stc.clear();_stc.set(k,r)}
+ return r;
+}
+
 /* Apply late fee once per overdue instalment (idempotent). */
 function applyLateFees(){
- let changed=false;
+ let changed=false;const t=today(),fee=feeOf();
+ if(!(fee>0))return false;
  data.loans.forEach(L=>{
-  L.fees=L.fees||{};
-  const t=today();
-  buildSchedule(L).forEach(r=>{
-   if(r.due<t&&!L.fees[r.no]){
-    const st=status(L).find(x=>x.no===r.no);
-    if(st&&st.st!=='paid'&&feeOf()>0){L.fees[r.no]=feeOf();changed=true}
-   }
-  });
+  L.fees=L.fees||{};const w=L.waived||[];
+  let rows=statusRaw(L);
+  for(let i=0;i<rows.length;i++){
+   const r=rows[i];
+   if(r.due<t&&!L.fees[r.no]&&!w.includes(r.no)&&r.st!=='paid'){L.fees[r.no]=fee;changed=true;rows=statusRaw(L)}
+  }
  });
  return changed;
 }
+
 function outstanding(L){
  const rows=status(L);
  return r2(rows.reduce((s,r)=>s+r.left,0));
 }
 /* Principal still owed (for the credit limit): principal not yet repaid */
+const rowPrinLeft=r=>{const base=r.emi>0?r.emi:1;const share=Math.min(1,Math.max(0,(r.covered-Math.min(r.covered,r.fee))/base));return r.principal*(1-share)};
 function principalLeft(L){
  const rows=status(L);let left=L.amount;
- rows.forEach(r=>{
-  const base=r.emi||1;const share=Math.min(1,Math.max(0,(r.covered-Math.min(r.covered,r.fee))/base));
-  left-=r.principal*share;
- });
+ rows.forEach(r=>{left-=r.principal-rowPrinLeft(r)});
  return Math.max(0,r2(left));
 }
+
 const isDone=L=>outstanding(L)<=0.01;
 const activeLoans=()=>data.loans.filter(l=>!isDone(l));
 const doneLoans=()=>data.loans.filter(l=>isDone(l));
 const usedLimit=()=>r2(activeLoans().reduce((s,l)=>s+principalLeft(l),0));
 
 /* ---------- UI helpers ---------- */
-function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2600)}
-function sheet(inner,mode){
- const o=$('overlay');
- const cls=mode==='pop'?'menu':mode==='side'?'side':'';
- o.innerHTML='<div class="scrim '+cls+'" id="scrim"><div class="sheet '+(mode||'')+'" role="dialog">'+inner+'</div></div>';
- $('scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeSheet()});
- if(mode==='pop'){document.querySelectorAll('.sheet.pop .menuItem').forEach((b,i)=>b.style.animationDelay=(0.08+i*0.035)+'s')}
+function toast(msg,act){
+ const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.textContent=msg;
+ if(act){const b=document.createElement('button');b.textContent=act.label;b.style.cssText='margin-left:12px;padding:6px 12px;background:#c9a24b;color:#0f2a2a';b.onclick=()=>{t.remove();act.fn()};t.append(b)}
+ document.body.append(t);setTimeout(()=>t.remove(),act?7000:2600);
 }
+
+function sheet(inner,mode){
+ endPrint();window._lockScrim=false;const o=$('overlay');
+ const cls=mode==='pop'?'menu':mode==='side'?'side':'';
+ o.innerHTML='<div class="scrim '+cls+'" id="scrim"><div class="sheet '+(mode||'')+'" role="dialog" aria-modal="true" tabindex="-1">'+inner+'</div></div>';
+ $('scrim').addEventListener('click',e=>{if(e.target.id==='scrim'&&!window._lockScrim)closeSheet()});
+ if(mode==='pop'){document.querySelectorAll('.sheet.pop .menuItem').forEach((b,i)=>b.style.animationDelay=(0.08+i*0.035)+'s')}
+ const sh=o.querySelector('.sheet');if(sh)sh.focus({preventScroll:true});
+}
+
 function closeSheet(){
- const sc=$('scrim');$('menuBtn').classList.remove('open');
+ endPrint();window._lockScrim=false;const sc=$('scrim');$('menuBtn').classList.remove('open');
  if(!sc){$('overlay').innerHTML='';return}
  sc.classList.add('out');
  setTimeout(()=>{if($('scrim')===sc)$('overlay').innerHTML=''},200);
 }
+
 function confirmBox(title,text,okLabel,fn,danger){
  sheet(`<h2>${esc(title)}</h2><p class="muted">${esc(text)}</p><div class="row" style="margin-top:14px"><button class="soft" id="cNo">Cancel</button><button class="${danger?'dangerB':'gold'}" id="cYes">${esc(okLabel)}</button></div>`);
  $('cNo').onclick=closeSheet;$('cYes').onclick=async()=>{closeSheet();await fn()};
@@ -318,13 +398,6 @@ function animateHome(){
 }
 function shakeLock(){const b=document.querySelector('.lockbox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
 /* ---------- views ---------- */
-function soonList(act){
- const t=today(),out=[];
- act.forEach(L=>{const n=status(L).find(r=>r.st!=='paid'&&r.due>=t);
-  if(n){const d=daysBetween(t,n.due);if(d<=3)out.push({L,n,d})}});
- if(!out.length)return '';
- return out.map(x=>`<div class="alert warn"><div>⏰</div><div><b>${x.d===0?'Due today':x.d===1?'Due tomorrow':'Due in '+x.d+' days'}:</b> Loan #${x.L.id}${x.L.name?' ('+esc(x.L.name)+')':''}, ${money(x.n.left)} on ${fmt(x.n.due)}.</div></div>`).join('');
-}
 function viewHome(){
  const act=activeLoans(),used=usedLimit(),avail=Math.max(0,r2(data.limit-used));
  const pct=data.limit>0?Math.min(100,used/data.limit*100):0;
@@ -336,7 +409,7 @@ function viewHome(){
   else if(r.st!=='paid'&&r.due.slice(0,7)===ym)dueMonth+=r.left;
  }));
  overdue=r2(overdue);dueMonth=r2(dueMonth);
- let nextDue=null;act.forEach(L=>status(L).forEach(r=>{if(r.st!=='paid'&&(!nextDue||r.due<nextDue))nextDue=r.due}));
+ let nextDue=null;act.forEach(L=>status(L).forEach(r=>{if(r.st!=='paid'&&r.due>=t&&(!nextDue||r.due<nextDue))nextDue=r.due}));
  return `
  <div class="card hero">
   <div class="lbl">Available credit</div><div class="amt" data-v="${avail}">${money(avail)}</div>
@@ -344,8 +417,10 @@ function viewHome(){
   <div class="two"><span>Lent out ${money(used)}</span><span>Limit ${money(data.limit)}</span></div>
  </div>
  ${overdue>0?`<div class="alert bad"><div>⚠</div><div><b>${money(overdue)} overdue.</b> Late fee of ${money(feeOf())} is added to each missed instalment.</div></div>`:''}
- ${dueMonth>0?`<div class="alert warn"><div>◔</div><div><b>${money(dueMonth)} due this month</b> on the ${DUE_DAY}th.</div></div>`:''}
- ${soonList(act)}
+ ${dueMonth>0?`<div class="alert warn"><div>◔</div><div><b>${money(dueMonth)} due this month.</b></div></div>`:''}
+ ${recoveryBanner()}
+ ${backupBanner()}
+ ${weekCard(act)}
  ${!overdue&&!dueMonth&&act.length?`<div class="alert ok"><div>✓</div><div>Nothing due this month.${nextDue?' Next due date is '+fmt(nextDue)+'.':''}</div></div>`:''}
  <div class="card"><div class="grid">
   <div class="stat"><span>Outstanding principal</span><b>${money(used)}</b></div>
@@ -353,12 +428,16 @@ function viewHome(){
   <div class="stat"><span>Payments received</span><b>${money(totalPaid)}</b></div>
   <div class="stat"><span>Active / completed</span><b>${act.length} / ${doneLoans().length}</b></div>
  </div>
- <p class="small" style="margin-top:12px">Default interest ${data.defRate!=null?data.defRate:DEF_RATE}% a month · EMI due on the ${DUE_DAY}th · Late fee ${money(feeOf())}</p></div>`;
+ <p class="small" style="margin-top:12px">Default interest ${data.defRate!=null?data.defRate:DEF_RATE}% a month · EMI day is set for each loan · Late fee ${money(feeOf())}</p></div>
+ ${earnCard()}`;
 }
+
 function viewNew(){
  return `<div class="card"><h2>New loan</h2>
- <label for="nName">Borrower or purpose (optional)</label><input id="nName" placeholder="Example: Ravi, shop stock">
+ <label for="nName">Borrower or purpose (optional)</label><input id="nName" placeholder="Example: Sunita, shop stock">
  <label for="nPhone">Phone number (optional)</label><input id="nPhone" type="tel" inputmode="tel" placeholder="Example: 98765 43210">
+ <label for="nAddr">Borrower address (optional)</label><input id="nAddr" placeholder="House no., area, city">
+ <label for="nAad">Aadhaar number (optional)</label><input id="nAad" inputmode="numeric" maxlength="14" placeholder="12 digits">
  <label for="nAmt">Loan amount (₹)</label><input id="nAmt" type="number" inputmode="decimal" min="1" placeholder="Example: 5000">
  <label for="nRate">Interest per month (%)</label><input id="nRate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="${data.defRate!=null?data.defRate:DEF_RATE}">
  <p class="small" style="margin:5px 2px 0">Filled from your default. Change it only for this loan if needed.</p>
@@ -366,10 +445,13 @@ function viewNew(){
  <div class="seg" id="seg"><button data-t="months" class="${newType==='months'?'on':''}">Months</button><button data-t="days" class="${newType==='days'?'on':''}">Days (10 to 30)</button></div>
  <label for="nDur" id="durLbl">${newType==='months'?'Repayment period (1 to 12 months)':'Repayment period (10 to 30 days)'}</label>
  <input id="nDur" type="number" inputmode="numeric" value="${newType==='months'?6:15}">
+ ${newType==='months'?`<label for="nMethod">Interest method</label><select id="nMethod"><option value="reducing">Reducing balance (interest on what is left)</option><option value="flat">Flat (interest on the full amount)</option></select>
+ <label for="nDay">EMI due day of the month (1 to 28)</label><input id="nDay" type="number" inputmode="numeric" min="1" max="28" value="${window._lastDay||DUE_DAY}"><p class="small" style="margin:5px 2px 0">Ask the borrower which date suits them. The first EMI falls in the month after the start date.</p>`:''}
  <label for="nStart">Loan start date</label><input id="nStart" type="date" value="${today()}">
  <div class="preview" id="prev">Enter an amount to see the estimate.</div>
  <button class="gold full" id="addBtn">Add loan</button></div>`;
 }
+
 function scheduleTable(L){
  const rows=status(L);
  return `<div class="tl"><table class="sched"><thead><tr><th>#</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead><tbody>${
@@ -380,9 +462,11 @@ function loanCard(L,done){
  const rows=status(L),out=outstanding(L),next=rows.find(r=>r.st!=='paid');
  const sch=buildSchedule(L),totInt=r2(sch.reduce((s,r)=>s+r.interest,0));
  const dur=L.type==='days'?L.days+' days':L.months+' months';
+ const waivable=rows.some(r=>r.fee>0&&r.st!=='paid');
+ const badgeHtml=done?(L.restructuredTo?`<span class="badge b-info">Restructured to #${L.restructuredTo}</span>`:'<span class="badge b-ok">Completed</span>'):next&&next.st==='overdue'?'<span class="badge b-bad">Overdue</span>':'<span class="badge b-info">Active</span>';
  return `<div class="loan" data-loan="${L.id}">
-  <div class="head"><div><h3>Loan #${L.id}${L.name?' · '+esc(L.name):''}</h3><div class="small">${money(L.amount)} for ${dur} at ${r2(rateOf(L)*100)}% a month · started ${fmt(L.start)}</div>${L.phone?`<a class="call" href="tel:${esc(L.phone.replace(/[^+\d]/g,''))}">📞 ${esc(L.phone)}</a>`:''}</div>
-  ${done?'<span class="badge b-ok">Completed</span>':next&&next.st==='overdue'?'<span class="badge b-bad">Overdue</span>':'<span class="badge b-info">Active</span>'}</div>
+  <div class="head"><div><h3>Loan #${L.id}${L.name?' · '+esc(L.name):''}</h3><div class="small">${money(L.amount)} for ${dur} at ${r2(rateOf(L)*100)}% a month${L.method==='flat'?' (flat)':''} · started ${fmt(L.start)}</div>${L.phone?`<a class="call" href="tel:${L.phone.replace(/[^+\d]/g,'')}">📞 ${esc(L.phone)}</a>`:''}</div>
+  ${badgeHtml}</div>
   <div class="kv">
    <div><span>Remaining balance</span><b>${money(out)}</b></div>
    <div><span>Total paid</span><b>${money(L.totalPaid||0)}</b></div>
@@ -392,27 +476,49 @@ function loanCard(L,done){
   </div>
   ${!done?`<div class="two-col"><div><label style="margin-top:0">Amount received (₹)</label><input type="number" inputmode="decimal" min="1" id="pa${L.id}" placeholder="${next?next.left:''}"></div>
   <div><label style="margin-top:0">Date received</label><input type="date" id="pd${L.id}" value="${today()}" max="${today()}"></div></div>
-  <button class="gold full" data-pay="${L.id}">Record payment</button>`:''}
-  ${!done?`<button class="soft full" data-settle="${L.id}">Pay off completely today</button>`:''}
-  <button class="soft full" data-stmt="${L.id}">Statement</button>
+  <button class="gold full" data-pay="${L.id}">Record payment</button>
+  <button class="soft full" data-settle="${L.id}">Pay off completely</button>`:''}
+  <details class="more"><summary>More actions</summary><div class="actgrid">
+   <button class="soft" data-stmt="${L.id}">Statement</button>
+   <button class="soft" data-agr="${L.id}">Agreement</button>
+   ${!done&&next?`<button class="soft" data-wa="${L.id}">💬 WhatsApp reminder</button>`:''}
+   ${waivable?`<button class="soft" data-waive="${L.id}">Waive late fee</button>`:''}
+   <button class="soft" data-repeat="${L.id}">Repeat this loan</button>
+   ${!done&&L.type==='months'?`<button class="soft" data-restr="${L.id}">Restructure</button>`:''}
+  </div></details>
   <details><summary>Payment schedule</summary>${scheduleTable(L)}</details>
  </div>`;
 }
+
 function viewLoans(){
- const q=(window._q||'').trim().toLowerCase();
- const match=L=>!q||String(L.id)===q.replace('#','')||(L.name||'').toLowerCase().includes(q);
- const act=activeLoans().filter(match),dn=doneLoans().filter(match);
- return `<div class="card"><h2>My loans</h2>
-  <input id="search" placeholder="Search by loan number or name" value="${esc(window._q||'')}">
-  <div id="activeList">${act.length?act.map(l=>loanCard(l,false)).join(''):'<p class="muted" style="margin-top:12px">No active loans. Use New loan to add one.</p>'}</div></div>
+ const q=(window._q||'').trim().toLowerCase(),qd=q.replace(/\D/g,'');
+ const match=L=>!q||String(L.id)===q.replace('#','')||(L.name||'').toLowerCase().includes(q)||(qd.length>=3&&(L.phone||'').replace(/\D/g,'').includes(qd));
+ const fil=window._fil||'all',srt=window._sort||'due',t=today();
+ const nextOf=L=>status(L).find(r=>r.st!=='paid');
+ let act=activeLoans().filter(match);
+ if(fil==='overdue')act=act.filter(L=>{const n=nextOf(L);return n&&n.st==='overdue'});
+ if(fil==='week')act=act.filter(L=>{const n=nextOf(L);return n&&n.due<=addDaysIso(t,7)});
+ const key={due:L=>{const n=nextOf(L);return n?n.due:'9999'},amount:L=>-L.amount,name:L=>(L.name||'~').toLowerCase(),new:L=>-L.id}[srt];
+ act.sort((a,b)=>{const x=key(a),y=key(b);return x<y?-1:x>y?1:0});
+ const dn=doneLoans().filter(match);
+ const opt=(v,l,cur)=>`<option value="${v}"${v===cur?' selected':''}>${l}</option>`;
+ return `${peopleCard()}<div class="card"><h2>My loans</h2>
+  <input id="search" placeholder="Search by name, phone or loan number" value="${esc(window._q||'')}">
+  <div class="two-col" style="margin-top:8px"><select id="fil" aria-label="Show">${opt('all','All active loans',fil)}${opt('overdue','Overdue only',fil)}${opt('week','Due within 7 days',fil)}</select>
+  <select id="srt" aria-label="Sort by">${opt('due','Sort: next due date',srt)}${opt('amount','Sort: amount',srt)}${opt('name','Sort: name',srt)}${opt('new','Sort: newest',srt)}</select></div>
+  <div id="activeList">${act.length?act.map(l=>loanCard(l,false)).join(''):'<p class="muted" style="margin-top:12px">No loans to show. Use New loan to add one.</p>'}</div></div>
   <div class="card"><h2>Completed loans</h2>${dn.length?dn.map(l=>loanCard(l,true)).join(''):'<p class="muted">Loans you have fully collected will appear here with their payment record.</p>'}</div>`;
 }
+
 function viewHistory(){
  const h=data.history;
- return `<div class="card"><h2>Payment history</h2>${h.length?h.map(x=>`<div class="hist"><div class="t"><b>${money(x.paid)}</b><span>Loan #${x.loan}</span></div>
-  <div class="s">${fmt(x.date)} · Interest ${money(x.interest)} · Principal ${money(x.principal)}${x.fee?' · Late fee '+money(x.fee):''}</div>
-  <button class="soft" style="margin-top:7px;padding:7px 12px;font-size:12px" data-undo="${x.id}">Undo this payment</button></div>`).join(''):'<p class="muted">No payments recorded yet.</p>'}</div>`;
+ return `<div class="card"><h2>Payment history</h2>${h.length?h.map(x=>x.kind==='restructure'
+  ?`<div class="hist"><div class="t"><b>Restructured</b><span>Loan #${x.loan}</span></div><div class="s">${fmt(x.date)} · ${money(x.credit)} moved into new loan #${x.toLoan}</div></div>`
+  :`<div class="hist"><div class="t"><b>${money(x.paid)}</b><span>Loan #${x.loan}</span></div>
+  <div class="s">${fmt(x.date)} · Interest ${money(x.interest)} · Principal ${money(x.principal)}${x.fee?' · Late fee '+money(x.fee):''}${x.early?' · Paid off early':''}</div>
+  <div class="row" style="margin-top:7px"><button class="soft" style="padding:7px 12px;font-size:12px" data-rcpt="${x.id}">Receipt</button><button class="soft" style="padding:7px 12px;font-size:12px" data-undo="${x.id}">Undo this payment</button></div></div>`).join(''):'<p class="muted">No payments recorded yet.</p>'}</div>`;
 }
+
 function render(){
  if(applyLateFees())save();
  const v={home:viewHome,new:viewNew,loans:viewLoans,history:viewHistory}[tab]();
@@ -429,43 +535,73 @@ function render(){
 /* ---------- actions ---------- */
 function estimate(){
  const a=Number($('nAmt').value),d=Number($('nDur').value),s=$('nStart').value||today(),rt=Number($('nRate').value);
- const p=$('prev');if(!(rt>=0&&rt<=30)){p.innerHTML='Interest must be between 0 and 30 percent a month.';return}if(!(a>0)||!(d>0)){p.innerHTML='Enter an amount to see the estimate.';return}
+ const p=$('prev');
+ if(!(rt>=0&&rt<=30)){p.innerHTML='Interest must be between 0 and 30 percent a month.';return}
+ if(!(a>0)||!(d>0)){p.innerHTML='Enter an amount to see the estimate.';return}
  if(newType==='months'){
   if(d<1||d>12||!Number.isInteger(d)){p.innerHTML='Months must be a whole number from 1 to 12.';return}
-  const L={type:'months',amount:a,months:d,start:s,rate:rt},sch=buildSchedule(L);
+  const dd=$('nDay')?Number($('nDay').value):DUE_DAY;
+  if(!(Number.isInteger(dd)&&dd>=1&&dd<=28)){p.innerHTML='EMI day must be a whole number from 1 to 28.';return}
+  const L={type:'months',amount:a,months:d,start:s,rate:rt,dueDay:dd,method:($('nMethod')&&$('nMethod').value==='flat')?'flat':undefined},sch=buildSchedule(L);
   const ti=r2(sch.reduce((x,r)=>x+r.interest,0));
-  p.innerHTML=`Monthly EMI <b>${money(sch[0].emi)}</b><br>Total interest <b>${money(ti)}</b> · Total repayment <b>${money(a+ti)}</b><br>First instalment on <b>${fmt(sch[0].due)}</b>, last on <b>${fmt(sch[sch.length-1].due)}</b>`;
+  p.innerHTML=`Monthly EMI <b>${money(sch[0].emi)}</b><br>Total interest <b>${money(ti)}</b> · Total repayment <b>${money(r2(a+ti))}</b><br>First instalment on <b>${fmt(sch[0].due)}</b>, last on <b>${fmt(sch[sch.length-1].due)}</b>`;
  }else{
   if(d<10||d>30||!Number.isInteger(d)){p.innerHTML='Days must be a whole number from 10 to 30.';return}
   const L={type:'days',amount:a,days:d,start:s,rate:rt},r=buildSchedule(L)[0];
   p.innerHTML=`Interest for ${d} days <b>${money(r.interest)}</b><br>Total repayment <b>${money(r.emi)}</b> in one payment on <b>${fmt(r.due)}</b>`;
  }
 }
+
 function bind(){
+ if(tab==='home'){
+  document.querySelectorAll('[data-backupnow]').forEach(b=>b.onclick=backup);
+  document.querySelectorAll('[data-newrec]').forEach(b=>b.onclick=newRecoveryCode);
+  document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>waRemind(Number(b.dataset.wa)));
+ }
  if(tab==='new'){
-  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{newType=b.dataset.t;render()});
-  ['nAmt','nDur','nStart','nRate'].forEach(i=>$(i).addEventListener('input',estimate));estimate();
-  $('addBtn').onclick=addLoan;
+  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{saveDraft();newType=b.dataset.t;window._typeChanged=true;render()});
+  restoreDraft(window._typeChanged);window._typeChanged=false;
+  DRAFT_IDS.forEach(i=>{const e=$(i);if(e){e.addEventListener('input',()=>{saveDraft();estimate()});e.addEventListener('change',()=>{saveDraft();estimate()})}});
+  estimate();$('addBtn').onclick=addLoan;
  }
  if(tab==='loans'){
-  $('search').addEventListener('input',e=>{window._q=e.target.value;const pos=e.target.selectionStart;render();const s=$('search');s.focus();s.setSelectionRange(pos,pos)});
-  document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>payAsk(Number(b.dataset.pay)));
-  document.querySelectorAll('[data-stmt]').forEach(b=>b.onclick=()=>statement(Number(b.dataset.stmt)));
-  document.querySelectorAll('[data-settle]').forEach(b=>b.onclick=()=>settleAsk(Number(b.dataset.settle)));
+  let tmr=null;
+  $('search').addEventListener('input',e=>{window._q=e.target.value;const pos=e.target.selectionStart;clearTimeout(tmr);tmr=setTimeout(()=>{render();const s=$('search');s.focus();s.setSelectionRange(pos,pos)},180)});
+  $('fil').onchange=e=>{window._fil=e.target.value;render()};
+  $('srt').onchange=e=>{window._sort=e.target.value;render()};
+  const on=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
+  on('[data-pay]',b=>payAsk(Number(b.dataset.pay)));
+  on('[data-stmt]',b=>statement(Number(b.dataset.stmt)));
+  on('[data-settle]',b=>settleAsk(Number(b.dataset.settle)));
+  on('[data-agr]',b=>agreeEditor(Number(b.dataset.agr)));
+  on('[data-wa]',b=>waRemind(Number(b.dataset.wa)));
+  on('[data-waive]',b=>waiveSheet(Number(b.dataset.waive)));
+  on('[data-repeat]',b=>repeatLoan(Number(b.dataset.repeat)));
+  on('[data-restr]',b=>restructureAsk(Number(b.dataset.restr)));
+  on('[data-prof]',b=>profileSheet(b.dataset.prof));
  }
- if(tab==='history')document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>undoAsk(Number(b.dataset.undo)));
+ if(tab==='history'){
+  document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>undoAsk(Number(b.dataset.undo)));
+  document.querySelectorAll('[data-rcpt]').forEach(b=>b.onclick=()=>showReceipt(Number(b.dataset.rcpt)));
+ }
 }
+
 async function addLoan(){
  const amount=r2(Number($('nAmt').value)),d=Number($('nDur').value),start=$('nStart').value||today(),rate=Number($('nRate').value);
  if(!(amount>0))return toast('Enter a loan amount.');
+ const aad=$('nAad').value.replace(/\D/g,'');
+ if(aad&&aad.length!==12)return toast('Aadhaar must have 12 digits, or leave it empty.');
  if(!(rate>=0&&rate<=30))return toast('Interest must be 0 to 30 percent.');
  if(newType==='months'&&!(Number.isInteger(d)&&d>=1&&d<=12))return toast('Months must be 1 to 12.');
+ const dueDay=newType==='months'?Number($('nDay').value):null;
+ if(newType==='months'&&!(Number.isInteger(dueDay)&&dueDay>=1&&dueDay<=28))return toast('EMI day must be 1 to 28.');
  if(newType==='days'&&!(Number.isInteger(d)&&d>=10&&d<=30))return toast('Days must be 10 to 30.');
  if(amount>r2(data.limit-usedLimit()))return toast('Not enough available credit. Raise the limit in the menu.');
- const L={id:data.nextId++,name:$('nName').value.trim(),phone:$('nPhone').value.trim(),rate,type:newType,amount,start,totalPaid:0,fees:{},created:new Date().toISOString()};
- if(newType==='months')L.months=d;else L.days=d;
- data.loans.push(L);await save();tab='loans';window._flashId=L.id;toast('Loan #'+L.id+' added.');render();
+ const L={id:data.nextId++,name:$('nName').value.trim(),phone:$('nPhone').value.trim(),address:$('nAddr').value.trim(),aadhaar:aad,rate,dueDay,type:newType,amount,start,totalPaid:0,fees:{},created:new Date().toISOString()};
+ if(newType==='months'){L.months=d;window._lastDay=dueDay;if($('nMethod')&&$('nMethod').value==='flat')L.method='flat'}else L.days=d;
+ data.loans.push(L);window._draft=null;await save();tab='loans';window._flashId=L.id;toast('Loan #'+L.id+' added.');render();
 }
+
 function payAsk(id){
  const L=data.loans.find(x=>x.id===id);const v=r2(Number($('pa'+id).value)),date=$('pd'+id).value||today();
  if(!(v>0))return toast('Enter the amount received.');
@@ -488,73 +624,487 @@ async function doPay(id,v,date){
   pool=r2(pool-take);
  }
  L.totalPaid=r2((L.totalPaid||0)+v);
- data.history.unshift({id:Date.now(),date,loan:id,paid:v,fee:r2(fee),interest:r2(interest),principal:r2(principal)});
+ const hid=Date.now();
+ data.history.unshift({id:hid,date,loan:id,paid:v,fee:r2(fee),interest:r2(interest),principal:r2(principal),bal:outstanding(L)});
  if(isDone(L))L.doneOn=date;
- await save();window._flashId=id;toast(isDone(L)?'Loan #'+id+' is fully paid.':'Payment recorded.');render();
+ await save();window._flashId=id;toast(isDone(L)?'Loan #'+id+' is fully paid.':'Payment recorded.');render();showReceipt(hid);
 }
 function undoAsk(hid){
- const h=data.history.find(x=>x.id===hid);
+ const h=data.history.find(x=>x.id===hid);if(!h)return;
  confirmBox('Undo this payment?',`${money(h.paid)} on ${fmt(h.date)} for loan #${h.loan} will be removed and the balance restored.`,'Undo payment',async()=>{
   const L=data.loans.find(x=>x.id===h.loan);
-  if(L){L.totalPaid=Math.max(0,r2((L.totalPaid||0)-h.paid));delete L.doneOn}
+  if(L){L.totalPaid=Math.max(0,r2((L.totalPaid||0)-(h.credit!=null?h.credit:h.paid)));delete L.doneOn;if(h.early)delete L.settledEarly}
   data.history=data.history.filter(x=>x.id!==hid);
   await save();toast('Payment removed.');render();
  },true);
 }
+
 /* ---------- pay off early ---------- */
 /* Principal still owed plus interest up to today (30-day month), plus any late fees already added. */
-function settleFigure(L){
- const rows=status(L),t=today();
- const prin=principalLeft(L);let fees=0;rows.forEach(r=>{fees+=Math.max(0,r.fee-Math.min(r.covered,r.fee))});
- const first=rows.find(r=>r.st!=='paid');
- let from=L.start;
- const prevDue=rows.filter(r=>r.st==='paid').pop();if(prevDue)from=prevDue.due<t?prevDue.due:from;
- if(L.type==='days'){const full=buildSchedule(L)[0].interest;return{prin,interest:full,fees:r2(fees),total:r2(Math.min(outstanding(L),prin+full+fees))}}
- const days=Math.max(0,daysBetween(from,t)),intr=r2(prin*rateOf(L)*Math.min(days,30)/30);
- return{prin,interest:intr,fees:r2(fees),total:r2(Math.min(outstanding(L),prin+intr+fees))};
+function settleFigure(L,date){
+ const t=date||today(),rows=status(L),out=outstanding(L);
+ const prin=principalLeft(L);let fees=0;rows.forEach(r=>{fees+=Math.max(0,r.fee-Math.min(r.covered,r.fee))});fees=r2(fees);
+ if(L.type==='days'){const full=buildSchedule(L)[0].interest;return{prin,interest:full,fees,total:r2(Math.min(out,prin+full+fees)),overdue:0}}
+ /* instalments already due on that date are payable in full; the rest is the remaining principal plus this month's interest so far */
+ let overdueDue=0,overduePrin=0,lastDue=L.start;
+ rows.forEach(r=>{
+  if(r.st!=='paid'&&r.due<t){overdueDue+=r.left;overduePrin+=rowPrinLeft(r)}
+  if(r.due<t&&r.due>lastDue)lastDue=r.due;
+ });
+ const prinAfter=Math.max(0,prin-overduePrin);
+ const days=Math.max(0,daysBetween(lastDue,t));
+ const base=L.method==='flat'?L.amount:prinAfter;
+ const accrued=prinAfter>0?r2(base*rateOf(L)*Math.min(days,30)/30):0;
+ const total=r2(Math.min(out,overdueDue+prinAfter+accrued));
+ return{prin,interest:r2(Math.max(0,total-prin-fees)),fees,total,overdue:r2(overdueDue)};
 }
+
 function settleAsk(id){
- const L=data.loans.find(x=>x.id===id),f=settleFigure(L);
- sheet(`<h2>Pay off loan #${id}</h2><p class="muted">If the full amount is received today, this clears the loan.</p>
- <div class="kv"><div><span>Principal left</span><b>${money(f.prin)}</b></div><div><span>Interest till today</span><b>${money(f.interest)}</b></div><div><span>Late fees due</span><b>${money(f.fees)}</b></div><div><span>Total to receive</span><b>${money(f.total)}</b></div></div>
- <label for="sd">Date received</label><input id="sd" type="date" value="${today()}" max="${today()}">
- <div class="row" style="margin-top:14px"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Record ${money(f.total)}</button></div>`,'side');
+ const L=data.loans.find(x=>x.id===id);
+ sheet(`<h2>Pay off loan #${id}</h2><p class="muted">If the full amount is received on the date below, this clears the loan. Instalments already due are included in full.</p>
+ <div id="sfig"></div>
+ <label for="sd">Date received</label><input id="sd" type="date" value="${today()}" max="${today()}" min="${L.start}">
+ <div class="row" style="margin-top:14px"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Record</button></div>`,'side');
+ const upd=()=>{
+  const f=settleFigure(L,$('sd').value||today());
+  $('sfig').innerHTML=`<div class="kv"><div><span>Overdue instalments</span><b>${money(f.overdue)}</b></div><div><span>Principal left</span><b>${money(f.prin)}</b></div><div><span>Interest included</span><b>${money(f.interest)}</b></div><div><span>Late fees included</span><b>${money(f.fees)}</b></div></div><p style="font-size:16px;margin:4px 0 0"><b>Total to receive: ${money(f.total)}</b></p>`;
+  $('ok').textContent='Record '+money(f.total);
+ };
+ $('sd').addEventListener('input',upd);upd();
  $('x').onclick=closeSheet;
- $('ok').onclick=async()=>{const d=$('sd').value||today();closeSheet();await doSettle(id,f.total,d)};
+ $('ok').onclick=async()=>{const d=$('sd').value||today(),f=settleFigure(L,d);closeSheet();await doSettle(id,f.total,d)};
 }
+
 async function doSettle(id,total,date){
  const L=data.loans.find(x=>x.id===id);
- /* Settle exactly: pay what the schedule needs, then, if the early figure is lower, forgive the difference by recording it as one closing payment */
+ /* If the payoff figure is lower than what the schedule would still collect, the difference is forgiven. `credit` remembers how much was added to total paid, so Undo restores exactly that. */
  const out=outstanding(L),pay=Math.min(total,out);
  const rows=status(L);let fee=0;rows.forEach(r=>{fee+=Math.max(0,r.fee-Math.min(r.covered,r.fee))});
  const prin=principalLeft(L),interest=r2(Math.max(0,pay-prin-fee));
- L.totalPaid=r2((L.totalPaid||0)+out);       /* clears every remaining instalment */
+ L.totalPaid=r2((L.totalPaid||0)+out);
  L.doneOn=date;L.settledEarly=true;
- data.history.unshift({id:Date.now(),date,loan:id,paid:pay,fee:r2(fee),interest,principal:prin,early:true,waived:r2(Math.max(0,out-pay))});
- await save();toast('Loan #'+id+' paid off.');window._flashId=id;render();
+ const hid=Date.now();
+ data.history.unshift({id:hid,bal:0,date,loan:id,paid:pay,credit:out,fee:r2(fee),interest,principal:prin,early:true,waived:r2(Math.max(0,out-pay))});
+ await save();toast('Loan #'+id+' paid off.');window._flashId=id;render();showReceipt(hid);
+}
+
+/* ---------- statement ---------- */
+/* ====================== Model 0.7 additions ====================== */
+const VERSION='0.8';
+let _idle=null,_hiddenAt=0;
+const LNG=()=>(data&&data.msgLang)||'hi';
+const fmtL=(s,l)=>{const x=parse(s).toLocaleDateString(l==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'});return data&&data.hiDigits?toHi(x):x};
+
+const LB={
+ en:{stmt:'Loan Statement',rcpt:'Payment Receipt',borrower:'Borrower',amount:'Loan amount',rate:'Interest rate',term:'Term',started:'Started',paid:'Total paid',bal:'Balance to receive',due:'Due date',amt:'Amount',st:'Status',inst:'Instalments',pays:'Payments received',none:'No payments yet.',from:'Received from',loan:'Loan',interest:'Interest',principal:'Principal',fee:'Late fee',balAfter:'Balance after this payment',thanks:'Thank you.',recv:'Received by',left:'left',perM:'% a month',months:'months',days:'days',paidS:'Paid',over:'Overdue',part:'Part paid',up:'Upcoming'},
+ hi:{stmt:'ऋण का हिसाब',rcpt:'भुगतान की रसीद',borrower:'ऋणी',amount:'ऋण राशि',rate:'ब्याज दर',term:'अवधि',started:'शुरू',paid:'अब तक जमा',bal:'बाकी राशि',due:'देय तारीख़',amt:'राशि',st:'स्थिति',inst:'किस्तें',pays:'मिले भुगतान',none:'अभी कोई भुगतान नहीं।',from:'किससे मिला',loan:'ऋण',interest:'ब्याज',principal:'मूलधन',fee:'देर शुल्क',balAfter:'इस भुगतान के बाद बाकी',thanks:'धन्यवाद।',recv:'प्राप्तकर्ता',left:'बाकी',perM:'% प्रति माह',months:'महीने',days:'दिन',paidS:'जमा',over:'बकाया',part:'आंशिक',up:'आगे'}
+};
+const stLabel=(st,l)=>LB[l][{paid:'paidS',overdue:'over',partial:'part',upcoming:'up'}[st]];
+/* ---------- printing, sharing, documents ---------- */
+function endPrint(){document.body.classList.remove('printing')}
+function printDoc(){document.body.classList.add('printing');setTimeout(()=>window.print(),80)}
+async function shareText(title,text){
+ try{if(navigator.share){await navigator.share({title,text});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);toast('Copied. Paste it in WhatsApp or a message.')}catch(e){toast('Sharing is not available on this device.')}
+}
+function openDoc(html,o){
+ o=o||{};
+ sheet(`${o.top?`<div class="noprint" style="margin-bottom:10px">${o.top}</div>`:''}<div class="paper" id="paper">${html}</div>
+ <div class="row noprint" style="margin-top:14px"><button class="soft" id="dx">${o.back?(o.backLabel||'Back'):'Close'}</button>${o.share?'<button class="soft" id="ds">Share</button>':''}<button class="gold" id="dp">Print or save as PDF</button></div>`,'side');
+ $('dx').onclick=o.back||closeSheet;if(o.share)$('ds').onclick=o.share;$('dp').onclick=printDoc;
+}
+
+const kvTable=rows=>`<table>${rows.map(r=>`<tr><td style="width:42%"><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>`;
+function paperHead(title,no,dateStr){
+ return `<h1>PERSONAL CREDIT BANK</h1><div class="sub">(${data.lenderName?esc(data.lenderName):'______________'})</div>
+ <div style="text-align:center;font-weight:700;font-size:15px;margin:6px 0">${title}</div>
+ <div class="meta"><span>${no}</span><span>${dateStr}</span></div>`;
+}
+function schTable(L,l){
+ const B=LB[l];
+ return `<table><tr><th>#</th><th>${B.due}</th><th>${B.amt}</th><th>${B.st}</th></tr>${status(L).map(r=>`<tr><td>${r.no}</td><td>${fmtL(r.due,l)}</td><td>${money(r.need)}${r.fee?' <small>('+B.fee+' '+money(r.fee)+')</small>':''}</td><td>${stLabel(r.st,l)}${(r.st==='partial'||r.st==='overdue')&&r.covered>0?' ('+B.left+' '+money(r.left)+')':''}</td></tr>`).join('')}</table>`;
 }
 /* ---------- statement ---------- */
 function statement(id){
- const L=data.loans.find(x=>x.id===id),rows=status(L),pays=data.history.filter(h=>h.loan===id).slice().reverse();
- const body=`<h2>Statement · Loan #${L.id}${L.name?' · '+esc(L.name):''}</h2>
- <p class="muted">Personal Credit Bank · ${fmt(today())}</p>
- <div class="kv"><div><span>Loan amount</span><b>${money(L.amount)}</b></div><div><span>Interest</span><b>${r2(rateOf(L)*100)}% a month</b></div>
- <div><span>Started</span><b>${fmt(L.start)}</b></div><div><span>Term</span><b>${L.type==='days'?L.days+' days':L.months+' months'}</b></div>
- <div><span>Total paid</span><b>${money(L.totalPaid||0)}</b></div><div><span>Still to receive</span><b>${money(outstanding(L))}</b></div></div>
- <h3 style="margin:10px 0 4px">Instalments</h3>${scheduleTable(L)}
- <h3 style="margin:14px 0 4px">Payments received</h3>${pays.length?pays.map(h=>`<div class="hist"><div class="t"><b>${money(h.paid)}</b><span>${fmt(h.date)}</span></div></div>`).join(''):'<p class="muted">No payments yet.</p>'}
- <div class="row noprint" style="margin-top:14px"><button class="soft" id="x">Close</button><button class="gold" id="pr">Print or save as PDF</button></div>`;
- sheet(body,'side');
- $('x').onclick=closeSheet;
- $('pr').onclick=()=>{document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500)};
+ const L=data.loans.find(x=>x.id===id),l=LNG(),B=LB[l],pays=data.history.filter(h=>h.loan===id).slice().reverse();
+ const term=L.type==='days'?L.days+' '+B.days:L.months+' '+B.months;
+ const paper=paperHead(B.stmt,B.loan+' #'+L.id,fmtL(today(),l))
+  +kvTable([[B.borrower,esc(L.name||'-')],[B.amount,money(L.amount)],[B.rate,r2(rateOf(L)*100)+B.perM],[B.term,term],[B.started,fmtL(L.start,l)],[B.paid,money(L.totalPaid||0)],[B.bal,'<b>'+money(outstanding(L))+'</b>']])
+  +`<h4>${B.inst}</h4>`+schTable(L,l)
+  +`<h4>${B.pays}</h4>`+(pays.length?`<table>${pays.map(h=>`<tr><td>${fmtL(h.date,l)}</td><td>${money(h.paid)}</td></tr>`).join('')}</table>`:`<p>${B.none}</p>`);
+ openDoc(paper,{share:()=>shareText('Statement',stmtText(L,l))});
 }
+function stmtText(L,l){
+ const hi=l==='hi',rows=status(L);
+ const lines=rows.map(r=>`${r.no}. ${fmtL(r.due,l)} – ${money(r.need)} – ${stLabel(r.st,l)}${(r.st==='partial'||r.st==='overdue')&&r.covered>0?' ('+LB[l].left+' '+money(r.left)+')':''}`);
+ return [`Personal Credit Bank – ${hi?'ऋण #'+L.id+' का हिसाब':'Statement, loan #'+L.id}${L.name?' ('+L.name+')':''}`,
+  (hi?'ऋण: ':'Loan: ')+money(L.amount)+(hi?', ब्याज ':', interest ')+r2(rateOf(L)*100)+LB[l].perM,
+  (hi?'अब तक जमा: ':'Paid so far: ')+money(L.totalPaid||0),
+  (hi?'बाकी: ':'Balance due: ')+money(outstanding(L)),'',...lines].join('\n');
+}
+/* ---------- receipt ---------- */
+function receiptPaper(h,l){
+ const L=data.loans.find(x=>x.id===h.loan)||{},B=LB[l];
+ return paperHead(B.rcpt,'R-'+String(h.id).slice(-6),fmtL(h.date,l))
+  +kvTable([[B.from,esc(L.name||'-')],[B.loan,'#'+h.loan],[B.amt,'<b>'+money(h.paid)+'</b>'],[B.interest,money(h.interest)],[B.principal,money(h.principal)],...(h.fee?[[B.fee,money(h.fee)]]:[]),...(h.bal!=null?[[B.balAfter,money(h.bal)]]:[])])
+  +`<p style="margin-top:14px;text-align:center">${B.thanks}</p><div class="sigrow"><div class="sig"><div class="line">${data.lenderSig?`<img src="${data.lenderSig}" alt="">`:''}</div>${B.recv}${data.lenderName?' ('+esc(data.lenderName)+')':''}</div></div>`;
+}
+function receiptText(h,l){
+ const L=data.loans.find(x=>x.id===h.loan)||{},hi=l==='hi';
+ return [hi?'Personal Credit Bank – भुगतान की रसीद':'Personal Credit Bank – Payment receipt',
+  (hi?'तारीख: ':'Date: ')+fmtL(h.date,l),(hi?'किससे: ':'From: ')+(L.name||'-'),(hi?'ऋण #':'Loan #')+h.loan,
+  (hi?'मिली राशि: ':'Amount received: ')+money(h.paid),
+  (hi?'ब्याज ':'Interest ')+money(h.interest)+(hi?', मूलधन ':', principal ')+money(h.principal)+(h.fee?(hi?', देर शुल्क ':', late fee ')+money(h.fee):''),
+  ...(h.bal!=null?[(hi?'इसके बाद बाकी: ':'Balance after this: ')+money(h.bal)]:[]),
+  hi?'धन्यवाद।':'Thank you.'].join('\n');
+}
+function showReceipt(hid){
+ const h=data.history.find(x=>x.id===hid);if(!h)return;const l=LNG();
+ openDoc(receiptPaper(h,l),{share:()=>shareText('Receipt',receiptText(h,l))});
+}
+/* ---------- WhatsApp reminder ---------- */
+function remindText(L,r,l){
+ const n=L.name||'',a=money(r.left),dt=fmtL(r.due,l),d=daysBetween(today(),r.due),ld=data.lenderName?' ('+data.lenderName+')':'';
+ let when;
+ if(l==='hi')when=d<0?`आपकी ${a} की किस्त ${dt} को देय थी और ${-d} दिन से बकाया है (देर शुल्क सहित)`:d===0?`आपकी ${a} की किस्त आज देय है`:d===1?`आपकी ${a} की किस्त कल (${dt}) देय है`:`आपकी ${a} की किस्त ${d} दिन बाद, ${dt} को देय है`;
+ else when=d<0?`Your instalment of ${a} was due on ${dt} and is ${-d} day${-d>1?'s':''} overdue (including the late fee)`:d===0?`Your instalment of ${a} is due today`:d===1?`Your instalment of ${a} is due tomorrow (${dt})`:`Your instalment of ${a} is due in ${d} days, on ${dt}`;
+ return l==='hi'
+  ?`नमस्ते ${n},\n${when} (ऋण #${L.id})।\nकृपया समय पर भुगतान करें। धन्यवाद।\n– Personal Credit Bank${ld}`
+  :`Hello ${n},\n${when} (loan #${L.id}).\nPlease pay on time. Thank you.\n– Personal Credit Bank${ld}`;
+}
+
+function waLink(phone,text){
+ let d=(phone||'').replace(/\D/g,'');
+ if(d.length===10)d='91'+d;else if(d.length===11&&d[0]==='0')d='91'+d.slice(1);
+ return 'https://wa.me/'+d+'?text='+encodeURIComponent(text);
+}
+function waRemind(id){
+ const L=data.loans.find(x=>x.id===id),next=status(L).find(r=>r.st!=='paid');if(!next)return;
+ window.open(waLink(L.phone,remindText(L,next,LNG())),'_blank','noopener');
+}
+/* ---------- agreement ---------- */
+function agrParts(L,l){
+ const hi=l==='hi',sch=buildSchedule(L),f=sch[0],z=sch[sch.length-1],D=x=>fmtL(x,l);
+ const ti=r2(sch.reduce((s,r)=>s+r.interest,0)),rate=r2(rateOf(L)*100),fee=feeOf();
+ const term=L.type==='days'?L.days+(hi?' दिन':' days'):L.months+(hi?' महीने':' months');
+ const rows=[[hi?'ऋण की राशि':'Loan amount',money(L.amount)],[hi?'ब्याज दर':'Interest rate',rate+(hi?'% प्रति माह':'% per month')],[hi?'अवधि':'Term',term],[hi?'ऋण की तारीख़':'Date of loan',D(L.start)]];
+ if(L.type==='days'){
+  rows.push([hi?'वापसी':'Repayment',(hi?'एक बार में ':'One payment of ')+money(f.emi)+(hi?', तारीख़ ':' on ')+D(f.due)]);
+  rows.push([hi?'कुल ब्याज':'Total interest',money(ti)]);
+ }else{
+  rows.push([hi?'मासिक किस्त (EMI)':'Monthly instalment (EMI)',money(f.emi)]);
+  rows.push([hi?'किस्त की तारीख़':'Instalment due on',hi?'हर महीने की '+dayOf(L)+' तारीख़':'the '+ordinal(dayOf(L))+' of every month']);
+  rows.push([hi?'पहली / आख़िरी किस्त':'First / last instalment',D(f.due)+' / '+D(z.due)]);
+  rows.push([hi?'कुल ब्याज':'Total interest',money(ti)]);
+  rows.push([hi?'कुल वापसी':'Total repayment',money(r2(L.amount+ti))]);
+ }
+ rows.push([hi?'देर से भुगतान पर शुल्क':'Late fee',money(fee)+(hi?' प्रति छूटी किस्त':' per missed instalment')]);
+ const aad=L.aadhaar?(L.aadhaarFull?L.aadhaar.replace(/(\d{4})(?=\d)/g,'$1 '):'XXXX XXXX '+L.aadhaar.slice(-4)):'';
+ const clauses=[
+  hi?'ऋणदाता ने ऋणी को ऊपर लिखी राशि दी है, और ऋणी इसे प्राप्त करना स्वीकार करता/करती है।':'The Lender has given the Borrower the loan amount stated above, and the Borrower confirms receiving it.',
+  hi?'ऋणी मूलधन और ब्याज को ऊपर लिखे अनुसार तय तारीख़ों पर लौटाएगा/लौटाएगी।':'The Borrower will repay the principal and interest on the dates stated above.',
+  hi?`किस्त तय तारीख़ तक न चुकाने पर प्रत्येक छूटी किस्त पर ${money(fee)} देर शुल्क लगेगा, और बकाया राशि फिर भी देनी होगी।`:`If an instalment is not paid by its due date, a late fee of ${money(fee)} applies to each missed instalment, and the amount due must still be paid.`,
+  hi?'आंशिक भुगतान स्वीकार होगा और सबसे पुरानी बकाया किस्त में जोड़ा जाएगा। समय से पहले पूरा चुकाने पर बचा मूलधन और उस दिन तक का ब्याज देना होगा।':'Part payments are accepted and are applied to the oldest unpaid instalment first. If the loan is repaid early, the remaining principal plus interest up to that day is payable.',
+  ...(L.terms?[(hi?'अन्य शर्तें: ':'Additional terms: ')+esc(L.terms).replace(/\n/g,'<br>')]:[]),
+  hi?'दोनों पक्षों ने इस समझौते को पढ़ और समझ लिया है और अपनी इच्छा से इस पर हस्ताक्षर कर रहे हैं।':'Both parties have read and understood this agreement and sign it of their own free will.'
+ ];
+ return{hi,rows,clauses,aad};
+}
+function agreementPaper(L,lang){
+ const ls=lang==='both'?['en','hi']:[lang],multi=ls.length>1,P=ls.map(l=>agrParts(L,l));
+ const T=(en,hi)=>ls.map(l=>l==='hi'?`<div${multi?' class="hi"':''}>${hi}</div>`:`<div>${en}</div>`).join('');
+ const J=(en,hi)=>ls.map(l=>l==='hi'?hi:en).join(' / ');
+ const num='PCB-'+String(L.id).padStart(4,'0'),lname=data.lenderName?esc(data.lenderName):'______________';
+ const parties=`<table><tr><td style="width:34%"><b>${J('Lender','ऋणदाता')}</b></td><td>Personal Credit Bank (${lname})</td></tr>
+  <tr><td><b>${J('Borrower','ऋणी')}</b></td><td>${esc(L.name||'')}</td></tr>
+  <tr><td><b>${J('Address','पता')}</b></td><td>${esc(L.address||'')||'&nbsp;'}</td></tr>
+  <tr><td><b>${J('Phone','फ़ोन')}</b></td><td>${esc(L.phone||'')||'&nbsp;'}</td></tr>
+  ${P[0].aad?`<tr><td><b>${J('Aadhaar','आधार')}</b></td><td>${P[0].aad}</td></tr>`:''}</table>`;
+ const detail=`<table>${P[0].rows.map((r,i)=>`<tr><td style="width:42%"><b>${P.map(p=>p.rows[i][0]).join(' / ')}</b></td><td>${[...new Set(P.map(p=>p.rows[i][1]))].join(' / ')}</td></tr>`).join('')}</table>`;
+ const cls=P[0].clauses.map((_,i)=>`<div class="cl">${i+1}. ${P.map(p=>`<span${multi&&p.hi?' class="hi" style="display:block"':''}>${p.clauses[i]}</span>`).join('')}</div>`).join('');
+ const sched=L.type==='days'?'':`<h4>${J('Repayment schedule','भुगतान तालिका')}</h4><table><tr><th>#</th><th>${J('Due date','देय तारीख़')}</th><th>${J('Amount','राशि')}</th></tr>${buildSchedule(L).map(r=>`<tr><td>${r.no}</td><td>${ls.map(l=>fmtL(r.due,l)).join(' / ')}</td><td>${money(r.emi)}</td></tr>`).join('')}</table>`;
+ const sigBox=(who,name,img)=>`<div class="sig"><div class="line">${img?`<img src="${img}" alt="">`:''}</div><b>${who}</b><br>${name}<br><span style="font-size:11px">${J('Date','तारीख़')}: ____________</span></div>`;
+ return `<h1>PERSONAL CREDIT BANK</h1><div class="sub">(${lname})</div>
+ <div style="text-align:center;font-weight:700;font-size:15px;margin:6px 0">${T('LOAN AGREEMENT','ऋण समझौता')}</div>
+ <div class="meta"><span>${J('Agreement no.','समझौता क्रमांक')}: <b>${num}</b></span><span>${J('Date','तारीख़')}: ${ls.map(l=>fmtL(L.start,l)).join(' / ')}</span></div>
+ <h4>${J('Parties','पक्ष')}</h4>${parties}<h4>${J('Loan details','ऋण का विवरण')}</h4>${detail}<h4>${J('Terms','शर्तें')}</h4>${cls}${sched}
+ <div class="sigrow">${sigBox(J('Lender','ऋणदाता'),'Personal Credit Bank'+(data.lenderName?' ('+esc(data.lenderName)+')':''),data.lenderSig)}${sigBox(J('Borrower','ऋणी'),esc(L.name||''),L.sigB)}</div>`;
+}
+async function agrGrab(L){
+ const dg=$('ag_d').value.replace(/\D/g,''),nm=$('ag_n').value.trim(),e=$('ag_e');
+ if(!nm){e.textContent='Enter the borrower name.';return false}
+ if(dg&&dg.length!==12){e.textContent='Aadhaar must have 12 digits, or leave it empty.';return false}
+ L.name=nm;L.phone=$('ag_p').value.trim();L.address=$('ag_a').value.trim();L.aadhaar=dg;L.aadhaarFull=$('ag_f').checked;L.terms=$('ag_t').value.trim();L.agrLang=$('ag_l').value;
+ await save();return true;
+}
+function agreeEditor(id){
+ const L=data.loans.find(x=>x.id===id);
+ sheet(`<h2>Agreement · Loan #${id}</h2>
+ <p class="muted">These details are saved with the loan and printed on the agreement. Your name comes from Settings.</p>
+ <label for="ag_n">Borrower name</label><input id="ag_n" value="${esc(L.name||'')}">
+ <label for="ag_p">Phone</label><input id="ag_p" type="tel" value="${esc(L.phone||'')}">
+ <label for="ag_a">Borrower address</label><textarea id="ag_a" rows="2">${esc(L.address||'')}</textarea>
+ <label for="ag_d">Aadhaar number (optional)</label><input id="ag_d" inputmode="numeric" maxlength="14" value="${esc(L.aadhaar||'')}">
+ <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="ag_f" style="width:auto" ${L.aadhaarFull?'checked':''}>Print the full Aadhaar number (otherwise only the last 4 digits)</label>
+ <label for="ag_t">Extra terms (optional)</label><textarea id="ag_t" rows="3" placeholder="Anything else both sides agree to">${esc(L.terms||'')}</textarea>
+ <label for="ag_l">Language of the agreement</label><select id="ag_l"><option value="en">English</option><option value="hi">हिंदी</option><option value="both">English + हिंदी</option></select>
+ <div class="row" style="margin-top:12px"><button class="soft" id="ag_sl">${data.lenderSig?'✓ ':''}Your signature</button><button class="soft" id="ag_sb">${L.sigB?'✓ ':''}Borrower signature</button></div>
+ <p class="err" aria-live="polite" id="ag_e"></p>
+ <div class="row"><button class="soft" id="ag_x">Cancel</button><button class="gold" id="ag_ok">Show agreement</button></div>
+ <p class="small" style="margin-top:12px">This is a simple private agreement between two people, not legal advice. For a large amount, consider stamp paper and checking with a lawyer.</p>`,'side');
+ $('ag_l').value=L.agrLang||(LNG()==='hi'?'hi':'en');
+ $('ag_x').onclick=closeSheet;
+ $('ag_ok').onclick=async()=>{if(await agrGrab(L))showAgreement(id)};
+ $('ag_sl').onclick=async()=>{if(!await agrGrab(L))return;signPad('Your signature',async u=>{data.lenderSig=u;await save();agreeEditor(id)},()=>agreeEditor(id))};
+ $('ag_sb').onclick=async()=>{if(!await agrGrab(L))return;signPad('Borrower signature',async u=>{L.sigB=u;await save();agreeEditor(id)},()=>agreeEditor(id))};
+}
+function showAgreement(id){
+ const L=data.loans.find(x=>x.id===id);
+ openDoc(agreementPaper(L,L.agrLang||'en'),{back:()=>agreeEditor(id),backLabel:'Edit'});
+}
+function signPad(title,onSave,onBack){
+ sheet(`<h2>${title}</h2><p class="muted">Sign with your finger inside the box.</p><canvas class="sigpad" id="sp" width="700" height="380"></canvas>
+ <div class="row" style="margin-top:12px"><button class="soft" id="sp_b">Back</button><button class="soft" id="sp_c">Clear</button><button class="gold" id="sp_s">Save</button></div>`,'side');
+ const cv=$('sp'),cx=cv.getContext('2d');cx.lineWidth=5;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#111';
+ let draw=false,any=false;
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]};
+ cv.addEventListener('pointerdown',e=>{draw=true;any=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}const[x,y]=pos(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()});
+ cv.addEventListener('pointermove',e=>{if(!draw)return;const[x,y]=pos(e);cx.lineTo(x,y);cx.stroke()});
+ const up=()=>{draw=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ $('sp_c').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);any=false};
+ $('sp_b').onclick=onBack;
+ $('sp_s').onclick=async()=>{if(!any)return toast('Please sign first.');await onSave(cv.toDataURL('image/png'))};
+}
+/* ---------- home and loans extras ---------- */
+function earnCard(){
+ const m={};data.history.forEach(h=>{const k=h.date.slice(0,7);m[k]=(m[k]||0)+h.interest});
+ const keys=Object.keys(m).sort().slice(-6);if(!keys.length)return '';
+ const mx=Math.max(...keys.map(k=>m[k]))||1,mn=k=>new Date(k+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short'});
+ return `<div class="card"><h2>Interest received by month</h2><div class="bars">${keys.map(k=>`<div class="b"><em>${money(Math.round(m[k]))}</em><i style="height:${Math.max(3,m[k]/mx*78)}%"></i>${mn(k)}</div>`).join('')}</div></div>`;
+}
+function backupBanner(){
+ if(!data.loans.length)return '';
+ const ref=data.lastBackup||data.backupFrom||today(),d=daysBetween(ref,today());
+ if(d<30)return '';
+ return `<div class="alert warn"><div>⬇</div><div><b>${data.lastBackup?'Last backup was '+d+' days ago.':'You have not backed up yet.'}</b> Download a backup so your records stay safe.<br><button class="gold" style="margin-top:8px;padding:8px 14px" data-backupnow="1">Back up now</button></div></div>`;
+}
+const personKey=L=>(L.phone||'').replace(/\D/g,'').slice(-10)||(L.name||'').trim().toLowerCase();
+function peopleCard(){
+ const g={};
+ data.loans.forEach(L=>{
+  if(!(L.name||L.phone))return;
+  const k=personKey(L),o=g[k]=g[k]||{key:k,name:L.name||L.phone,n:0,out:0,all:0};
+  if(L.name&&o.name===L.phone)o.name=L.name;
+  o.all++;if(!isDone(L)){o.n++;o.out+=outstanding(L)}
+ });
+ const arr=Object.values(g).sort((a,b)=>b.out-a.out);if(!arr.length)return '';
+ return `<div class="card"><details><summary>Borrowers · ${arr.length}</summary>${arr.map(p=>`<div class="hist"><div class="t"><b>${esc(p.name)}</b><span>${p.out>0?money(r2(p.out)):'No dues'}</span></div><div class="s">${p.n} active · ${p.all} loan${p.all>1?'s':''} in total</div><button class="soft" style="margin-top:6px;padding:6px 12px;font-size:12px" data-prof="${esc(p.key)}">Open profile</button></div>`).join('')}</details></div>`;
+}
+
+/* ---------- theme ---------- */
+function setThemeColor(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.dataset.theme==='dark'?'#081413':'#0f2a2a'}
+function toggleTheme(){
+ const cur=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ document.documentElement.dataset.theme=cur;try{localStorage.setItem('pcb_theme',cur)}catch(e){}setThemeColor();
+}
+/* ---------- auto-lock when idle ---------- */
+const autoMs=()=>((data&&data.autoLock!=null?data.autoLock:2)*60000);
+function bump(){clearTimeout(_idle);if(!MK||!autoMs())return;_idle=setTimeout(()=>{if(MK)lock()},autoMs())}
+['click','touchstart','pointerdown','keydown','scroll'].forEach(ev=>addEventListener(ev,bump,{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){_hiddenAt=Date.now()}
+ else if(MK&&autoMs()&&_hiddenAt&&Date.now()-_hiddenAt>=autoMs()){lock()}
+ else bump();
+});
+setThemeColor();
+
+/* ====================== Model 0.8 additions ====================== */
+const ATT='pcb_att';
+function attState(){try{return Object.assign({n:0,until:0},JSON.parse(localStorage.getItem(ATT))||{})}catch(e){return{n:0,until:0}}}
+/* Wrong PIN: 5 misses = 30 s wait, 10 misses = 5 min wait, 15 misses = recovery code needed. Only slows down someone using the app screen. */
+function attFail(){
+ const a=attState();a.n++;
+ let msg='Incorrect PIN, or the saved data cannot be read.';
+ if(a.n>=15){a.until=0;msg='Too many wrong attempts. Tap Forgot PIN and use your recovery code.'}
+ else if(a.n>=10){a.until=Date.now()+300000;msg='Wrong PIN. Please wait 5 minutes before trying again.'}
+ else if(a.n>=5){a.until=Date.now()+30000;msg='Wrong PIN. Please wait 30 seconds before trying again.'}
+ else msg+=' '+(5-a.n)+' '+(5-a.n===1?'try':'tries')+' left before a short wait.';
+ try{localStorage.setItem(ATT,JSON.stringify(a))}catch(e){}
+ return msg;
+}
+/* ---------- new-loan form draft (survives switching Months/Days or leaving the tab) ---------- */
+const DRAFT_IDS=['nName','nPhone','nAddr','nAad','nAmt','nRate','nDur','nMethod','nDay','nStart'];
+function saveDraft(){const d=window._draft||(window._draft={});DRAFT_IDS.forEach(i=>{const e=$(i);if(e)d[i]=e.value})}
+function restoreDraft(keepDefaults){
+ const d=window._draft;if(!d)return;
+ DRAFT_IDS.forEach(i=>{const e=$(i);if(e&&d[i]!=null&&!(keepDefaults&&(i==='nDur'||i==='nDay'||i==='nMethod')))e.value=d[i]});
+}
+const addDaysIso=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+/* ---------- home banners ---------- */
+function recoveryBanner(){
+ return data.recovery&&data.recovery.shown===false
+  ?`<div class="alert bad"><div>🔑</div><div><b>Your recovery code is not saved yet.</b> If you forget your PIN without it, all data is lost.<br><button class="gold" style="margin-top:8px;padding:8px 14px" data-newrec="1">Show recovery code</button></div></div>`:'';
+}
+function weekCard(act){
+ const t=today(),items=[];
+ act.forEach(L=>{const n=status(L).find(r=>r.st!=='paid');if(n){const d=daysBetween(t,n.due);if(d<=7)items.push({L,n,d})}});
+ if(!items.length)return '';
+ items.sort((a,b)=>a.d-b.d);
+ return `<div class="card"><h2>This week</h2>${items.map(x=>{
+  const when=x.d<0?`Overdue ${-x.d} day${-x.d>1?'s':''}`:x.d===0?'Due today':x.d===1?'Due tomorrow':`Due in ${x.d} days`;
+  return `<div class="hist"><div class="t"><b>${esc(x.L.name||'Loan #'+x.L.id)}</b><span>${money(x.n.left)}</span></div><div class="s">${when} · ${fmt(x.n.due)} · Loan #${x.L.id}</div><button class="soft" style="margin-top:6px;padding:6px 12px;font-size:12px" data-wa="${x.L.id}">💬 Send reminder</button></div>`}).join('')}</div>`;
+}
+/* ---------- waive a late fee ---------- */
+function waiveSheet(id){
+ const L=data.loans.find(x=>x.id===id),rows=status(L).filter(r=>r.fee>0&&r.st!=='paid');
+ sheet(`<h2>Waive late fee · Loan #${id}</h2><p class="muted">Choose the instalment whose late fee you want to cancel. Fees that were already paid cannot be waived.</p>
+ ${rows.length?rows.map(r=>`<div class="hist"><div class="t"><b>Instalment ${r.no}</b><span>${money(r.fee)}</span></div><div class="s">Due ${fmt(r.due)}</div><button class="gold" style="margin-top:6px;padding:7px 14px;font-size:13px" data-w="${r.no}">Waive this fee</button></div>`).join(''):'<p class="muted">There are no late fees to waive.</p>'}
+ <div class="row" style="margin-top:12px"><button class="soft" id="x">Close</button></div>`,'side');
+ $('x').onclick=closeSheet;
+ document.querySelectorAll('[data-w]').forEach(b=>b.onclick=async()=>{const no=Number(b.dataset.w);L.fees[no]=0;L.waived=(L.waived||[]).concat([no]);await save();toast('Late fee waived.');render();waiveSheet(id)});
+}
+/* ---------- repeat a loan ---------- */
+function repeatLoan(id){
+ const L=data.loans.find(x=>x.id===id);
+ window._draft={nName:L.name||'',nPhone:L.phone||'',nAddr:L.address||'',nAad:L.aadhaar||'',nAmt:L.amount,nRate:r2(rateOf(L)*100),nDur:L.type==='days'?L.days:L.months,nDay:dayOf(L),nMethod:L.method==='flat'?'flat':'reducing'};
+ newType=L.type;tab='new';window._typeChanged=false;window.scrollTo(0,0);render();toast('Details copied. Check them and add the loan.');
+}
+/* ---------- restructure: today's payoff becomes a new loan on new terms ---------- */
+function restructureAsk(id){
+ const L=data.loans.find(x=>x.id===id),f=settleFigure(L,today());
+ sheet(`<h2>Restructure loan #${id}</h2>
+ <p class="muted">Today's payoff amount, <b>${money(f.total)}</b> (overdue instalments, remaining principal and interest so far), becomes a new loan on new terms. This loan is then closed.</p>
+ <label for="rs_m">New repayment period (1 to 12 months)</label><input id="rs_m" type="number" inputmode="numeric" value="6">
+ <label for="rs_r">Interest per month (%)</label><input id="rs_r" type="number" inputmode="decimal" step="0.1" value="${r2(rateOf(L)*100)}">
+ <label for="rs_d">EMI due day (1 to 28)</label><input id="rs_d" type="number" inputmode="numeric" value="${dayOf(L)}">
+ <div class="preview" id="rs_p"></div><p class="err" aria-live="polite" id="rs_e"></p>
+ <div class="row"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Restructure</button></div>
+ <p class="small" style="margin-top:10px">This cannot be undone with the Undo button. Make a backup first if you are unsure.</p>`,'side');
+ const get=()=>({m:Number($('rs_m').value),r:Number($('rs_r').value),d:Number($('rs_d').value)});
+ const valid=v=>Number.isInteger(v.m)&&v.m>=1&&v.m<=12&&v.r>=0&&v.r<=30&&Number.isInteger(v.d)&&v.d>=1&&v.d<=28;
+ const mk=v=>({type:'months',amount:f.total,months:v.m,start:today(),rate:v.r,dueDay:v.d,method:L.method==='flat'?'flat':undefined});
+ const upd=()=>{const v=get();if(!valid(v)){$('rs_p').textContent='Check the months, interest and EMI day.';return}const sch=buildSchedule(mk(v));$('rs_p').innerHTML=`New EMI <b>${money(sch[0].emi)}</b> for ${v.m} months, first on <b>${fmt(sch[0].due)}</b>.`};
+ ['rs_m','rs_r','rs_d'].forEach(i=>$(i).addEventListener('input',upd));upd();
+ $('x').onclick=closeSheet;
+ $('ok').onclick=async()=>{
+  const v=get();if(!valid(v))return $('rs_e').textContent='Check the months, interest and EMI day.';
+  if(!(f.total>0))return $('rs_e').textContent='Nothing is left to restructure.';
+  const room=r2(data.limit-(usedLimit()-principalLeft(L)));
+  if(f.total>room)return $('rs_e').textContent='The new loan is above your credit limit. Raise the limit first.';
+  const N=Object.assign(mk(v),{id:data.nextId++,name:L.name,phone:L.phone,address:L.address,aadhaar:L.aadhaar,totalPaid:0,fees:{},created:new Date().toISOString(),restructuredFrom:id});
+  if(!N.method)delete N.method;
+  const out=outstanding(L);
+  L.totalPaid=r2((L.totalPaid||0)+out);L.doneOn=today();L.restructuredTo=N.id;
+  data.loans.push(N);
+  data.history.unshift({id:Date.now(),kind:'restructure',date:today(),loan:id,paid:0,credit:out,fee:0,interest:0,principal:0,toLoan:N.id,bal:0});
+  await save();closeSheet();tab='loans';window._flashId=N.id;toast('Loan #'+id+' restructured into loan #'+N.id+'.');render();
+ };
+}
+/* ---------- borrower profile ---------- */
+function profileSheet(key){
+ const ls=data.loans.filter(L=>(L.name||L.phone)&&personKey(L)===key);if(!ls.length)return;
+ const name=(ls.find(L=>L.name)||{}).name||ls[0].phone,phone=(ls.find(L=>L.phone)||{}).phone||'';
+ let lent=0,paid=0,pend=0,past=0,late=0;const t=today();
+ ls.forEach(L=>{lent+=L.amount;paid+=L.totalPaid||0;if(!isDone(L))pend+=outstanding(L);
+  status(L).forEach(r=>{if(r.due<=t){past++;if((L.fees&&L.fees[r.no]>0)||(L.waived||[]).includes(r.no))late++}})});
+ const ontime=past?Math.round((past-late)/past*100)+'%':'-';
+ sheet(`<h2>${esc(name)}</h2>${phone?`<a class="call" href="tel:${phone.replace(/[^+\d]/g,'')}">📞 ${esc(phone)}</a>`:''}
+ <div class="kv" style="margin-top:12px"><div><span>Total lent</span><b>${money(lent)}</b></div><div><span>Total paid</span><b>${money(r2(paid))}</b></div><div><span>Still to receive</span><b>${money(r2(pend))}</b></div><div><span>On-time instalments</span><b>${ontime}</b></div></div>
+ <h3 style="margin:8px 0">Loans</h3>${ls.map(L=>`<div class="hist"><div class="t"><b>Loan #${L.id}</b><span>${money(L.amount)}</span></div><div class="s">${fmt(L.start)} · ${isDone(L)?(L.restructuredTo?'Restructured':'Completed'):'Balance '+money(outstanding(L))}</div></div>`).join('')}
+ <div class="row" style="margin-top:14px"><button class="soft" id="x">Close</button><button class="gold" id="sh">Show their loans</button></div>`,'side');
+ $('x').onclick=closeSheet;
+ $('sh').onclick=()=>{window._q=name;closeSheet();tab='loans';render()};
+}
+/* ---------- yearly report ---------- */
+const RP={
+ en:{title:'Yearly Report',loansGiven:'Loans given',amtGiven:'Amount lent',loansDone:'Loans completed',pays:'Payments received',interest:'Interest received',principal:'Principal received',fees:'Late fees received',month:'Month',none:'No payments in this year.'},
+ hi:{title:'वार्षिक रिपोर्ट',loansGiven:'दिए गए ऋण',amtGiven:'दी गई राशि',loansDone:'पूरे हुए ऋण',pays:'मिले भुगतान',interest:'मिला ब्याज',principal:'मिला मूलधन',fees:'मिला देर शुल्क',month:'महीना',none:'इस वर्ष कोई भुगतान नहीं।'}
+};
+function reportPaper(y,l){
+ const B=RP[l],H=data.history.filter(h=>h.date.slice(0,4)===y&&h.kind!=='restructure');
+ const mo={};H.forEach(h=>{const k=h.date.slice(5,7),o=mo[k]=mo[k]||{a:0,i:0,p:0,f:0};o.a+=h.paid;o.i+=h.interest;o.p+=h.principal;o.f+=h.fee});
+ const sum=k=>r2(H.reduce((s,h)=>s+h[k],0));
+ const given=data.loans.filter(x=>x.start.slice(0,4)===y&&!x.restructuredFrom);
+ const done=data.loans.filter(x=>x.doneOn&&x.doneOn.slice(0,4)===y&&!x.restructuredTo);
+ const mn=k=>new Date(y+'-'+k+'-01T00:00:00').toLocaleDateString(l==='hi'?'hi-IN':'en-IN',{month:'long'});
+ const keys=Object.keys(mo).sort();
+ return paperHead(B.title+' '+(data.hiDigits?toHi(y):y),'',fmtL(today(),l))
+  +kvTable([[B.loansGiven,given.length],[B.amtGiven,money(given.reduce((s,x)=>s+x.amount,0))],[B.loansDone,done.length],[B.pays,money(sum('paid'))],[B.interest,money(sum('interest'))],[B.principal,money(sum('principal'))],[B.fees,money(sum('fee'))]])
+  +(keys.length?`<h4>${B.month}</h4><table><tr><th>${B.month}</th><th>${B.pays}</th><th>${B.interest}</th><th>${B.principal}</th><th>${B.fees}</th></tr>${keys.map(k=>`<tr><td>${mn(k)}</td><td>${money(r2(mo[k].a))}</td><td>${money(r2(mo[k].i))}</td><td>${money(r2(mo[k].p))}</td><td>${money(r2(mo[k].f))}</td></tr>`).join('')}</table>`:`<p>${B.none}</p>`);
+}
+function reportSheet(y){
+ const yrs=[...new Set(data.history.map(h=>h.date.slice(0,4)).concat(data.loans.map(x=>x.start.slice(0,4))).concat([today().slice(0,4)]))].sort().reverse();
+ y=y||yrs[0];
+ openDoc(reportPaper(y,LNG()),{top:`<label for="ry" style="margin-top:0">Year</label><select id="ry">${yrs.map(v=>`<option${v===y?' selected':''}>${v}</option>`).join('')}</select>`});
+ $('ry').onchange=()=>reportSheet($('ry').value);
+}
+/* ---------- export to Excel (CSV) ---------- */
+const csvCell=v=>{v=v==null?'':String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function downloadBlob(name,text,type){
+ const blob=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function exportCsv(){
+ const rows=[['LOANS'],['Loan no','Name','Phone','Amount','Interest % a month','Method','Type','Term','EMI day','Start date','Total paid','Balance to receive','Status']];
+ data.loans.forEach(L=>rows.push([L.id,L.name||'',L.phone||'',L.amount,r2(rateOf(L)*100),L.method==='flat'?'flat':'reducing',L.type,L.type==='days'?L.days+' days':L.months+' months',L.type==='days'?'':dayOf(L),L.start,r2(L.totalPaid||0),outstanding(L),isDone(L)?(L.restructuredTo?'restructured':'completed'):'active']));
+ rows.push([],['PAYMENTS'],['Date','Loan no','Name','Amount','Interest','Principal','Late fee','Balance after','Note']);
+ data.history.slice().reverse().forEach(h=>{const L=data.loans.find(x=>x.id===h.loan)||{};
+  rows.push([h.date,h.loan,L.name||'',h.paid,h.interest,h.principal,h.fee,h.bal!=null?h.bal:'',h.kind==='restructure'?'restructured into loan #'+h.toLoan:h.early?'paid off early':''])});
+ downloadBlob('PCB-export-'+today()+'.csv','\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv');
+ toast('Excel file downloaded. Aadhaar numbers are not included.');
+}
+/* ---------- protected backup ---------- */
+function backupSheet(){
+ sheet(`<h2>Back up data</h2><p class="muted">The backup file contains every loan, phone number, Aadhaar number and signature. Protect it with a password so nobody else can read it.</p>
+ <label for="bp1">Backup password (at least 6 characters)</label><input id="bp1" type="password" autocomplete="new-password">
+ <label for="bp2">Confirm password</label><input id="bp2" type="password" autocomplete="new-password">
+ <p class="err" aria-live="polite" id="be"></p>
+ <button class="gold full" id="bgo">Download protected backup</button>
+ <button class="soft full" id="bplain">Download without a password</button>
+ <p class="small" style="margin-top:10px">Without a password, anyone who gets the file can read everything in it. The password cannot be recovered, so keep it safe.</p>
+ <div class="row" style="margin-top:10px"><button class="soft" id="x">Cancel</button></div>`,'side');
+ $('x').onclick=closeSheet;
+ $('bgo').onclick=async()=>{
+  const p1=$('bp1').value,p2=$('bp2').value,e=$('be');
+  if(p1.length<6)return e.textContent='Use at least 6 characters.';
+  if(p1!==p2)return e.textContent='The two passwords do not match.';
+  closeSheet();await doBackup(p1);
+ };
+ $('bplain').onclick=async()=>{closeSheet();await doBackup('')};
+}
+async function doBackup(pw){
+ const meta={app:'PCB',version:4,saved:new Date().toISOString()};let out;
+ if(pw){
+  const salt=rnd(16),iv=rnd(12),k=await kek(pw,salt);
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));
+  out=Object.assign(meta,{enc:true,salt:b64(salt),iv:b64(iv),cipher:b64(ct)});
+ }else out=Object.assign(meta,{data});
+ downloadBlob('PCB-backup-'+today()+(pw?'-protected':'')+'.json',JSON.stringify(out),'application/json');
+ data.lastBackup=today();try{await save()}catch(e){}
+ toast(pw?'Protected backup downloaded.':'Backup downloaded (no password).');if(tab==='home')render();
+}
+/* ---------- keyboard: Esc closes a panel, Tab stays inside it ---------- */
+document.addEventListener('keydown',e=>{
+ const sc=$('scrim');if(!sc)return;
+ if(e.key==='Escape'&&!window._lockScrim){closeSheet();return}
+ if(e.key!=='Tab')return;
+ const f=[...sc.querySelectorAll('button:not([disabled]),input:not([disabled]),select,textarea,a[href]')].filter(x=>x.offsetParent!==null);
+ if(!f.length)return;
+ const first=f[0],last=f[f.length-1];
+ if(e.shiftKey&&(document.activeElement===first||document.activeElement===sc.querySelector('.sheet'))){e.preventDefault();last.focus()}
+ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+});
+
 /* ---------- menu ---------- */
 function openMenu(){
- sheet(`<h2>Menu</h2>
+ sheet(`<h2>Menu<span class="verTag">Model ${VERSION}</span></h2>
  <button class="menuItem" data-m="home">◧ Dashboard</button>
  <button class="menuItem" data-m="limit">◈ Credit limit</button>
- <button class="menuItem" data-m="settings">⚙ Interest and late fee</button>
+ <button class="menuItem" data-m="settings">⚙ Settings</button>
+ <button class="menuItem" data-m="theme">${document.documentElement.dataset.theme==='dark'?'☀ Light mode':'☾ Dark mode'}</button>
  <button class="menuItem" data-m="history">↺ Payment history</button>
+ <button class="menuItem" data-m="report">▤ Yearly report</button>
+ <button class="menuItem" data-m="csv">▦ Export to Excel (CSV)</button>
  <button class="menuItem" data-m="pin">🔒 Change PIN</button>
  <button class="menuItem" data-m="recovery">🔑 New recovery code</button>
  <button class="menuItem" data-m="backup">⬇ Back up data</button>
@@ -565,19 +1115,24 @@ function openMenu(){
  $('menuBtn').classList.add('open');
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>menuAct(b.dataset.m));
 }
+
 function menuAct(m){
  closeSheet();
  if(m==='home'||m==='history'){tab=m;render()}
  else if(m==='limit')limitSheet();
  else if(m==='settings')settingsSheet();
+ else if(m==='theme')toggleTheme();
+ else if(m==='report')reportSheet();
+ else if(m==='csv')exportCsv();
  else if(m==='recovery')confirmBox('Make a new recovery code?','The old code stops working. You will see the new code once, so have paper ready.','Make new code',newRecoveryCode);
  else if(m==='pin')pinSheet();
  else if(m==='backup')backup();
  else if(m==='restore')restoreSheet();
- else if(m==='clear')confirmBox('Clear payment history?','This removes the list of payments only. Loan balances stay as they are, and you will no longer be able to undo earlier payments. Download a backup first if unsure.','Clear history',async()=>{data.history=[];await save();toast('History cleared.');render()},true);
+ else if(m==='clear')confirmBox('Clear payment history?','This removes the list of payments only. Loan balances stay as they are, and you will no longer be able to undo earlier payments. You can undo the clearing for a few seconds afterwards.','Clear history',async()=>{const old=data.history;data.history=[];await save();render();toast('History cleared.',{label:'Undo',fn:async()=>{data.history=old;await save();render();toast('History restored.')}})},true);
  else if(m==='install')installApp();
  else if(m==='lock')lock();
 }
+
 function limitSheet(){
  sheet(`<h2>Credit limit</h2><p class="muted">Lent out right now: ${money(usedLimit())}</p><label for="lim">New limit (₹)</label><input id="lim" type="number" inputmode="decimal" value="${data.limit}">
  <div class="row" style="margin-top:14px"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Save limit</button></div>`,'side');
@@ -587,23 +1142,29 @@ function limitSheet(){
   data.limit=v;await save();closeSheet();toast('Limit updated.');render()};
 }
 function settingsSheet(){
- sheet(`<h2>Interest and late fee</h2>
- <p class="muted">These fill in automatically for new loans. Loans you already added keep their own interest.</p>
+ sheet(`<h2>Settings</h2>
+ <label for="sn">Your name (printed on agreements and receipts)</label><input id="sn" value="${esc(data.lenderName||'')}" placeholder="Your name">
  <label for="sr">Default interest per month (%)</label><input id="sr" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="${data.defRate!=null?data.defRate:DEF_RATE}">
  <label for="sf">Late fee for each missed instalment (₹)</label><input id="sf" type="number" inputmode="decimal" min="0" value="${feeOf()}">
  <p class="small" style="margin-top:8px">A changed late fee applies to instalments that become late from now on. Fees already added stay as they are.</p>
- <p class="err" id="se"></p>
+ <label for="sm">Language for messages, receipts and statements</label><select id="sm"><option value="hi">हिंदी</option><option value="en">English</option></select>
+ <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="sh" style="width:auto" ${data.hiDigits?'checked':''}>Show numbers in Hindi digits (₹५,०००)</label>
+ <label for="sa">Lock the app automatically when idle</label><select id="sa"><option value="0">Never</option><option value="1">After 1 minute</option><option value="2">After 2 minutes</option><option value="5">After 5 minutes</option><option value="10">After 10 minutes</option></select>
+ <p class="err" aria-live="polite" id="se"></p>
  <div class="row"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Save</button></div>`,'side');
+ $('sm').value=LNG();$('sa').value=String(data.autoLock!=null?data.autoLock:2);
  $('x').onclick=closeSheet;
  $('ok').onclick=async()=>{const r=Number($('sr').value),f=Number($('sf').value);
   if(!(r>=0&&r<=30))return $('se').textContent='Interest must be between 0 and 30 percent.';
   if(!(f>=0))return $('se').textContent='Late fee cannot be negative.';
-  data.defRate=r;data.lateFee=r2(f);await save();closeSheet();toast('Saved.');render()};
+  data.defRate=r;data.lateFee=r2(f);data.lenderName=$('sn').value.trim();data.msgLang=$('sm').value;data.autoLock=Number($('sa').value);data.hiDigits=$('sh').checked;
+  await save();closeSheet();bump();toast('Saved.');render()};
 }
+
 function pinSheet(){
  sheet(`<h2>Change PIN</h2><label for="cp">Current PIN</label><input id="cp" type="password" inputmode="numeric" maxlength="12">
  <label for="np">New PIN (6 to 12 digits)</label><input id="np" type="password" inputmode="numeric" maxlength="12">
- <label for="kp">Confirm new PIN</label><input id="kp" type="password" inputmode="numeric" maxlength="12"><p class="err" id="pe"></p>
+ <label for="kp">Confirm new PIN</label><input id="kp" type="password" inputmode="numeric" maxlength="12"><p class="err" aria-live="polite" id="pe"></p>
  <div class="row"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Change PIN</button></div>`,'side');
  $('x').onclick=closeSheet;
  $('ok').onclick=async()=>{
@@ -618,25 +1179,38 @@ function pinSheet(){
   }catch(x){e.textContent='Current PIN is incorrect. PIN not changed.';const sh=document.querySelector('.sheet');sh.classList.remove('shake');void sh.offsetWidth;sh.classList.add('shake')}
  };
 }
-function backup(){
- const blob=new Blob([JSON.stringify({app:'PCB',version:2,saved:new Date().toISOString(),data},null,1)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='PCB-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Backup downloaded.');
-}
+function backup(){backupSheet()}
+
 function restoreSheet(){
  sheet(`<h2>Restore backup</h2><p class="muted">Choose a PCB backup file. It replaces everything currently saved here.</p><input type="file" id="rf" accept=".json,application/json">
- <p class="err" id="re"></p><div class="row" style="margin-top:10px"><button class="soft" id="x">Cancel</button></div>`,'side');
+ <p class="err" aria-live="polite" id="re"></p><div class="row" style="margin-top:10px"><button class="soft" id="x">Cancel</button></div>`,'side');
  $('x').onclick=closeSheet;
  $('rf').onchange=async e=>{
   try{
-   const j=JSON.parse(await e.target.files[0].text());const d=j.data||j;
-   if(!Array.isArray(d.loans)||!Array.isArray(d.history)||!(d.limit>0))throw 0;
-   closeSheet();confirmBox('Replace current data?',`The backup has ${d.loans.length} loans and ${d.history.length} payments.`,'Restore',async()=>{
-    data=upgradeData({limit:d.limit,loans:d.loans,history:d.history,nextId:d.nextId||(d.loans.reduce((m,l)=>Math.max(m,l.id),0)+1),defRate:d.defRate,lateFee:d.lateFee,recovery:data.recovery});
-    await save();tab='home';toast('Backup restored.');render()},true);
+   const j=JSON.parse(await e.target.files[0].text());
+   if(j.version>4){$('re').textContent='This backup was made by a newer version of PCB. Please update the app first.';return}
+   if(j.enc){askBackupPassword(j);return}
+   restoreFlow(j.data||j);
   }catch(x){$('re').textContent='That file is not a valid PCB backup.'}
  };
 }
+function askBackupPassword(j){
+ sheet(`<h2>Backup password</h2><p class="muted">This backup is protected. Enter the password you set when you made it.</p>
+ <label for="rp">Password</label><input id="rp" type="password" autocomplete="current-password"><p class="err" aria-live="polite" id="re"></p>
+ <div class="row"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Open backup</button></div>`,'side');
+ $('x').onclick=closeSheet;
+ $('ok').onclick=async()=>{
+  try{const k=await kek($('rp').value,un64(j.salt));const d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(j.iv)},k,un64(j.cipher))));restoreFlow(d)}
+  catch(x){$('re').textContent='Wrong password, or the file is damaged.'}
+ };
+}
+function restoreFlow(d){
+ if(!d||!Array.isArray(d.loans)||!Array.isArray(d.history)||!(d.limit>0)){const r=$('re');if(r)r.textContent='That file is not a valid PCB backup.';return}
+ confirmBox('Replace current data?',`The backup has ${d.loans.length} loans and ${d.history.length} payments.`,'Restore',async()=>{
+  data=upgradeData(Object.assign({},d,{nextId:d.nextId||(d.loans.reduce((m,l)=>Math.max(m,l.id),0)+1),recovery:data.recovery}));
+  await save();tab='home';toast('Backup restored.');render()},true);
+}
+
 /* ---------- lock / unlock ---------- */
 /* ---------- install as an app (PWA) ---------- */
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._installEvt=e});
@@ -644,25 +1218,30 @@ window.addEventListener('appinstalled',()=>{window._installEvt=null;toast('PCB i
 async function installApp(){const e=window._installEvt;if(!e)return;e.prompt();await e.userChoice;window._installEvt=null}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 function lock(){
- MK=null;store=null;data=fresh();$('overlay').innerHTML='';$('menuBtn').classList.remove('open');$('app').classList.add('hidden');$('lock').classList.remove('hidden');
+ clearTimeout(_idle);window._draft=null;window._q='';MK=null;store=null;data=fresh();$('overlay').innerHTML='';$('menuBtn').classList.remove('open');$('app').classList.add('hidden');$('lock').classList.remove('hidden');
  $('pin').value='';$('lockError').textContent='';$('lockTitle').textContent='Enter your PIN';$('lockText').textContent='Unlock to open Personal Credit Bank.';showForgot();
 }
 function showForgot(){$('forgotLink').classList.toggle('hidden',!localStorage.getItem(STORE))}
-function enterApp(){$('lock').classList.add('hidden');$('app').classList.remove('hidden');tab='home';window._homeShown=false;window._lastTab=null;render()}
+function enterApp(){$('lock').classList.add('hidden');$('app').classList.remove('hidden');tab='home';window._homeShown=false;window._lastTab=null;render();bump()}
 function upgradeData(d){
  if(d.defRate==null)d.defRate=5;if(d.lateFee==null)d.lateFee=100;if(d.recovery===undefined)d.recovery=null;
+ if(d.lenderName==null)d.lenderName='';if(d.msgLang==null)d.msgLang='hi';if(d.autoLock==null)d.autoLock=2;if(d.backupFrom==null)d.backupFrom=iso(new Date());
+ if(d.hiDigits==null)d.hiDigits=false;
  d.loans.forEach(l=>{if(l.rate==null)l.rate=5});return d;
 }
+
 async function unlock(){
- const pin=$('pin').value;
- if(!/^\d{6,12}$/.test(pin)){$('lockError').textContent='Enter a PIN with 6 to 12 digits.';shakeLock();return}
+ const pin=$('pin').value,err=$('lockError'),a=attState();
+ if(a.n>=15){err.textContent='Too many wrong attempts. Tap Forgot PIN and use your recovery code.';shakeLock();return}
+ if(a.until>Date.now()){err.textContent='Please wait '+Math.ceil((a.until-Date.now())/1000)+' seconds before trying again.';shakeLock();return}
+ if(!/^\d{6,12}$/.test(pin)){err.textContent='Enter a PIN with 6 to 12 digits.';shakeLock();return}
  try{
   const raw=localStorage.getItem(STORE);
   if(!raw){
    /* first run: make the master key, wrap it with the PIN and with a fresh recovery code */
    MK=await newMK();const code=makeRecoveryCode();
    store={v:3,pinWrap:await wrapMK(pin),recWrap:await wrapMK(code)};
-   data=fresh();data.recovery={shown:false};await save();
+   data=upgradeData(fresh());data.recovery={shown:false};await save();
    enterApp();showRecoveryCode(code,true);return;
   }
   store=JSON.parse(raw);
@@ -671,14 +1250,15 @@ async function unlock(){
    data=upgradeData(JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(store.iv)},k,un64(store.cipher)))));
    MK=await newMK();const code=makeRecoveryCode();
    store={v:3,pinWrap:await wrapMK(pin),recWrap:await wrapMK(code)};data.recovery={shown:false};await save();
-   enterApp();showRecoveryCode(code,true);return;
+   localStorage.removeItem(ATT);enterApp();showRecoveryCode(code,true);return;
   }
   MK=await unwrapMK(pin,store.pinWrap);
   data=upgradeData(JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(store.iv)},MK,un64(store.cipher)))));
+  localStorage.removeItem(ATT);
   enterApp();
-  if(data.recovery&&data.recovery.shown===false)toast('Reminder: write down your recovery code from the menu.');
- }catch(e){MK=null;store=null;$('lockError').textContent='Incorrect PIN, or the saved data cannot be read.';shakeLock()}
+ }catch(e){MK=null;store=null;err.textContent=attFail();shakeLock()}
 }
+
 /* ---------- recovery code screens ---------- */
 function showRecoveryCode(code,first){
  sheet(`<h2>Your recovery code</h2>
@@ -686,11 +1266,15 @@ function showRecoveryCode(code,first){
  <div class="code" id="rc">${code}</div>
  <div class="row" style="margin-top:10px"><button class="soft" id="cp">Copy code</button></div>
  <label style="margin-top:16px"><input type="checkbox" id="saw" style="width:auto;margin-right:8px">I have written the code down</label>
- <button class="gold full" id="done" disabled style="opacity:.5">Done</button>`,'side');
+ <button class="gold full" id="done" disabled style="opacity:.5">Done</button>
+ <button class="soft full" id="later">Remind me later</button>`,'side');
+ window._lockScrim=true;   /* a stray tap outside must not throw the code away */
  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(code);toast('Code copied.')}catch(e){toast('Copy not available. Please write it down.')}};
  $('saw').onchange=()=>{$('done').disabled=!$('saw').checked;$('done').style.opacity=$('saw').checked?1:.5};
- $('done').onclick=async()=>{data.recovery={shown:true};await save();closeSheet();toast('Recovery code saved by you. Keep the paper safe.')};
+ $('done').onclick=async()=>{data.recovery={shown:true};await save();closeSheet();render();toast('Recovery code saved by you. Keep the paper safe.')};
+ $('later').onclick=()=>{closeSheet();toast('Recovery code not saved yet. Home will keep reminding you.')};
 }
+
 async function newRecoveryCode(){
  const code=makeRecoveryCode();store.recWrap=await wrapMK(code);data.recovery={shown:false};await save();showRecoveryCode(code,false);
 }
@@ -700,7 +1284,7 @@ function forgotPin(){
  <label for="fc">Recovery code</label><input id="fc" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX">
  <label for="fn">New PIN (6 to 12 digits)</label><input id="fn" type="password" inputmode="numeric" maxlength="12">
  <label for="fk">Confirm new PIN</label><input id="fk" type="password" inputmode="numeric" maxlength="12">
- <p class="err" id="fe"></p>
+ <p class="err" aria-live="polite" id="fe"></p>
  <div class="row"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Set new PIN</button></div>
  <p class="small" style="margin-top:14px">No recovery code? You cannot open the data without it. If you have a backup file, you can start fresh below and restore the backup.</p>
  <button class="dangerB full" id="wipe">Erase everything and start fresh</button>`,'side');
@@ -714,10 +1298,10 @@ function forgotPin(){
    const raw=JSON.parse(localStorage.getItem(STORE));
    MK=await unwrapMK(code,raw.recWrap);store=raw;
    data=upgradeData(JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(store.iv)},MK,un64(store.cipher)))));
-   store.pinWrap=await wrapMK(n);await save();closeSheet();enterApp();toast('New PIN set. Welcome back.');
+   store.pinWrap=await wrapMK(n);await save();localStorage.removeItem(ATT);closeSheet();enterApp();toast('New PIN set. Welcome back.');
   }catch(x){MK=null;store=null;e.textContent='That recovery code is not correct.';const sh=document.querySelector('.sheet');sh.classList.remove('shake');void sh.offsetWidth;sh.classList.add('shake')}
  };
- $('wipe').onclick=()=>{closeSheet();confirmBox('Erase everything?','This permanently deletes all loans and payments saved in this browser, and lets you create a new PIN. You can then restore a backup file from the menu.','Erase and start fresh',()=>{localStorage.removeItem(STORE);localStorage.removeItem('pcb_salt2');MK=null;store=null;data=fresh();$('lockTitle').textContent='Create your PIN';$('lockText').textContent='This PIN locks and encrypts everything saved in this browser.';showForgot();toast('Erased. Create a new PIN.')},true)};
+ $('wipe').onclick=()=>{closeSheet();confirmBox('Erase everything?','This permanently deletes all loans and payments saved in this browser, and lets you create a new PIN. You can then restore a backup file from the menu.','Erase and start fresh',()=>{localStorage.removeItem(STORE);localStorage.removeItem('pcb_salt2');localStorage.removeItem(ATT);MK=null;store=null;data=fresh();$('lockTitle').textContent='Create your PIN';$('lockText').textContent='This PIN locks and encrypts everything saved in this browser.';showForgot();toast('Erased. Create a new PIN.')},true)};
 }
 $('unlockBtn').onclick=unlock;$('forgotLink').onclick=forgotPin;
 $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
