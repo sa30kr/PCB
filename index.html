@@ -11,13 +11,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PCB">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<script>try{var _t=localStorage.getItem('pcb_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=_t}catch(e){}</script>
+<script>try{var _t=localStorage.getItem('pcb_theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=_t;var _p=localStorage.getItem('pcb_palette');if(_p)document.documentElement.dataset.palette=_p}catch(e){}</script>
 <title>Personal Credit Bank</title>
 <style>
 :root{
  --ink:#12201f;--ink2:#4b5d5b;--mute:#7b8b89;
  --bg:#f4f1ea;--card:#ffffff;--line:#e4e0d4;
- --deep:#0f2a2a;--deep2:#17403f;--gold:#c9a24b;--gold2:#f0dfae;
+ --deep:#0f2a2a;--deep2:#17403f;--gold:#c9a24b;--gold2:#f0dfae;--gold3:#8f6f21;--goldA:#c9a24b66;--gold2A:#f0dfae66;--goldF:var(--goldF);--goldZ:var(--goldZ);--dbg:#0b1716;--dcard:#132423;--dline:#243837;--dfield:#0f1e1d;--dsoft:#1d3231;--dloan:#102120;
  --ok:#1f7a4d;--okbg:#e3f3ea;--warn:#a86a00;--warnbg:#fdf0d5;--bad:#b3261e;--badbg:#fbe3e0;--info:#1d4f91;--infobg:#e1ecf9;
  --r:18px;
  font-family:"Segoe UI",system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--bg)
@@ -30,7 +30,7 @@ button,input,select,textarea{font:inherit}
 .top{background:var(--deep);color:#fff;padding:18px 18px 74px;position:relative}
 .top .bar{max-width:680px;margin:auto;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--gold),#8f6f21);display:grid;place-items:center;font-weight:800;color:var(--deep);font-size:15px;letter-spacing:.5px}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,var(--gold),var(--gold3));display:grid;place-items:center;font-weight:800;color:var(--deep);font-size:15px;letter-spacing:.5px}
 .brand b{display:block;font-size:17px;letter-spacing:.2px}.brand span{font-size:12px;color:#a9c2bf}
 .menuBtn{width:42px;height:42px;border-radius:12px;background:#ffffff14;border:1px solid #ffffff22;color:#fff;font-size:22px;cursor:pointer;line-height:1;transition:background .2s,transform .2s}.menuBtn.open{background:#ffffff30;transform:rotate(90deg)}
 main{max-width:680px;margin:-58px auto 0;padding:0 14px;position:relative}
@@ -52,7 +52,7 @@ h2{font-size:17px;margin:0 0 12px}h3{margin:0;font-size:15px}
 /* forms */
 label{display:block;font-size:13px;font-weight:650;margin:12px 0 5px;color:var(--ink2)}
 input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d3cfc1;border-radius:12px;background:#fff;color:var(--ink)}
-input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #c9a24b66;border-color:var(--gold)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--goldA);border-color:var(--gold)}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;cursor:pointer;background:var(--deep);color:#fff}
 button:active{transform:scale(.98)}
@@ -80,7 +80,7 @@ details>summary::before{content:"▸ "}details[open]>summary::before{content:"�
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom));z-index:20}
 .nav button{background:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 10px;border-radius:12px}
-.nav button i{font-style:normal;font-size:19px}.nav button.on{color:var(--deep);background:#f0dfae66}
+.nav button i{font-style:normal;font-size:19px}.nav button.on{color:var(--deep);background:var(--gold2A)}
 /* sheet / menu */
 .scrim{position:fixed;inset:0;background:#0b1a1a99;z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .22s ease both}
 .scrim.out{animation:fadeOut .2s ease both}
@@ -119,7 +119,7 @@ details>summary::before{content:"▸ "}details[open]>summary::before{content:"�
 .view-in{animation:viewIn .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .flash{animation:flash 1.4s ease}
-@keyframes flash{0%{box-shadow:0 0 0 0 #c9a24b00;background:#f0dfae}30%{box-shadow:0 0 0 6px #c9a24b55}100%{box-shadow:0 0 0 0 #c9a24b00;background:#fffdf8}}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--goldZ);background:var(--gold2)}30%{box-shadow:0 0 0 6px var(--goldF)}100%{box-shadow:0 0 0 0 var(--goldZ);background:#fffdf8}}
 .shake{animation:shake .4s ease}
 @keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .lockbox{animation:viewIn .5s cubic-bezier(.2,.8,.2,1) both}
@@ -129,21 +129,43 @@ button{transition:transform .12s,filter .15s}button:hover{filter:brightness(1.05
 details>summary{transition:color .2s}
 details[open]>.tl{animation:viewIn .28s ease both}
 .loan{transition:box-shadow .2s}
+/* ---- colour themes (the default is in :root) ---- */
+:root[data-palette=ocean]{--deep:#0d2b4a;--deep2:#17436f;--gold:#2e9de0;--gold2:#cfe8fb;--gold3:#1c6fa8;--goldA:#2e9de066;--gold2A:#cfe8fb66;--goldF:#2e9de055;--goldZ:#2e9de000;--bg:#eef3f8;--dbg:#0a1624;--dcard:#102236;--dline:#1f3a56;--dfield:#0c1a2b;--dsoft:#173049;--dloan:#0d1c2e}
+:root[data-palette=purple]{--deep:#2a1745;--deep2:#44276e;--gold:#a77bf0;--gold2:#e6dcfb;--gold3:#6b3fc0;--goldA:#a77bf066;--gold2A:#e6dcfb66;--goldF:#a77bf055;--goldZ:#a77bf000;--bg:#f4f0fa;--dbg:#150d22;--dcard:#201433;--dline:#38265a;--dfield:#190f2a;--dsoft:#2c1c47;--dloan:#1a1029}
+:root[data-palette=sunset]{--deep:#4a1f0d;--deep2:#7a3416;--gold:#f28c28;--gold2:#ffe2bf;--gold3:#b45f10;--goldA:#f28c2866;--gold2A:#ffe2bf66;--goldF:#f28c2855;--goldZ:#f28c2800;--bg:#fbf3ea;--dbg:#1c0f08;--dcard:#2a170d;--dline:#4a2c19;--dfield:#221209;--dsoft:#3a2112;--dloan:#1f1109}
+:root[data-palette=rose]{--deep:#4a1530;--deep2:#7a2450;--gold:#e8588b;--gold2:#ffd6e5;--gold3:#a8325f;--goldA:#e8588b66;--gold2A:#ffd6e566;--goldF:#e8588b55;--goldZ:#e8588b00;--bg:#fbeff3;--dbg:#1f0c15;--dcard:#2e1220;--dline:#52263d;--dfield:#25101a;--dsoft:#411b2f;--dloan:#230e18}
+:root[data-palette=graphite]{--deep:#1c1f24;--deep2:#2f343b;--gold:#8e9bab;--gold2:#e1e6ec;--gold3:#5c6875;--goldA:#8e9bab66;--gold2A:#e1e6ec66;--goldF:#8e9bab55;--goldZ:#8e9bab00;--bg:#f1f2f4;--dbg:#101214;--dcard:#1a1d21;--dline:#343a42;--dfield:#14171a;--dsoft:#262b31;--dloan:#15181b}
+:root[data-palette=midnight]{--deep:#111111;--deep2:#262626;--gold:#d4af37;--gold2:#f3e3a4;--gold3:#8a6d12;--goldA:#d4af3766;--gold2A:#f3e3a466;--goldF:#d4af3755;--goldZ:#d4af3700;--bg:#f3f1ec;--dbg:#0c0c0c;--dcard:#171717;--dline:#333333;--dfield:#101010;--dsoft:#262626;--dloan:#121212}
 /* ---- dark theme ---- */
-:root[data-theme=dark]{--ink:#eae6da;--ink2:#b9c3c0;--mute:#8d9d9a;--bg:#0b1716;--card:#132423;--line:#243837;--okbg:#173a2a;--ok:#6fd3a0;--warnbg:#3b2f10;--warn:#f0c46a;--badbg:#44201d;--bad:#ff8f86;--infobg:#17304d;--info:#8fbcf5;color-scheme:dark}
-[data-theme=dark] .stat,[data-theme=dark] .preview{background:#0f1e1d;border-color:#243837}
-[data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea{background:#0f1e1d;border-color:#2e4644;color:var(--ink)}
-[data-theme=dark] .soft,[data-theme=dark] .seg{background:#1d3231;color:var(--ink)}
-[data-theme=dark] .seg button{color:var(--ink2)}[data-theme=dark] .seg button.on{background:#2a4745;color:#fff}
-[data-theme=dark] .loan{background:#102120}
-[data-theme=dark] .sheet,[data-theme=dark] .lockbox{background:#132423}
-[data-theme=dark] .nav{background:#0f1e1df2}
+:root[data-theme=dark]{--ink:#eae6da;--ink2:#b9c3c0;--mute:#8d9d9a;--bg:var(--dbg);--card:var(--dcard);--line:var(--dline);--okbg:#173a2a;--ok:#6fd3a0;--warnbg:#3b2f10;--warn:#f0c46a;--badbg:#44201d;--bad:#ff8f86;--infobg:#17304d;--info:#8fbcf5;color-scheme:dark}
+[data-theme=dark] .stat,[data-theme=dark] .preview{background:var(--dfield);border-color:var(--dline)}
+[data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea{background:var(--dfield);border-color:var(--dline);color:var(--ink)}
+[data-theme=dark] .soft,[data-theme=dark] .seg{background:var(--dsoft);color:var(--ink)}
+[data-theme=dark] .seg button{color:var(--ink2)}[data-theme=dark] .seg button.on{background:var(--dline);color:#fff}
+[data-theme=dark] .loan{background:var(--dloan)}
+[data-theme=dark] .sheet,[data-theme=dark] .lockbox{background:var(--dcard)}
+[data-theme=dark] .nav{background:var(--dfield)}
 [data-theme=dark] .nav button.on{color:var(--gold2)}
-[data-theme=dark] .menuItem{border-bottom-color:#243837}[data-theme=dark] .menuItem:active{background:#1d3231}
-[data-theme=dark] .sched td,[data-theme=dark] .hist{border-bottom-color:#243837}
+[data-theme=dark] .menuItem{border-bottom-color:var(--dline)}[data-theme=dark] .menuItem:active{background:var(--dsoft)}
+[data-theme=dark] .sched td,[data-theme=dark] .hist{border-bottom-color:var(--dline)}
 [data-theme=dark] details>summary{color:var(--gold2)}
-[data-theme=dark] .code{background:#0f1e1d}
+[data-theme=dark] .code{background:var(--dfield)}
 [data-theme=dark] .notice{color:#f0c46a}
+.stepper{display:flex;gap:4px;margin:2px 0 14px}
+.stp{flex:1;text-align:center;font-size:11px;color:var(--mute)}
+.stp i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;margin:0 auto 4px;background:var(--line);color:var(--ink2);font-style:normal;font-weight:700;font-size:12px}
+.stp.on{color:var(--ink);font-weight:600}.stp.on i{background:var(--gold);color:var(--deep)}
+.stp.done i{background:var(--ok);color:#fff}
+.stepTitle{font-size:16px;margin:4px 0 2px}
+.swatches{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 6px}
+.sw{width:46px;height:46px;border-radius:50%;border:3px solid transparent;padding:0;box-shadow:0 0 0 1px var(--line)}
+.sw.on{border-color:var(--card);box-shadow:0 0 0 3px var(--ink)}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0}.setrow button{flex:none}
+.bigLogo{width:64px;height:64px;font-size:22px;border-radius:18px;margin:0 auto}
+.abtrow{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.abtrow:last-child{border:0}.abtrow span{color:var(--mute)}
+.abtlist{margin:0;padding-left:18px;line-height:1.7;font-size:14px}
+.ratebox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.stars{color:var(--gold3);letter-spacing:2px;font-size:18px}.s .stars{font-size:13px;letter-spacing:1px}
 /* ---- printed papers (agreement, receipt, statement) ---- */
 .paper{background:#fff;color:#111;border:1px solid #d9d9d9;border-radius:8px;padding:20px 18px;font-size:13px;line-height:1.55}
 .paper h1{font-size:20px;text-align:center;margin:0;letter-spacing:1px}
@@ -161,7 +183,7 @@ details[open]>.tl{animation:viewIn .28s ease both}
 /* ---- earnings bars ---- */
 .bars{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:8px}
 .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mute)}
-.bars .b i{display:block;width:100%;max-width:36px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--gold),#8f6f21);min-height:3px;transition:height .5s}
+.bars .b i{display:block;width:100%;max-width:36px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--gold),var(--gold3));min-height:3px;transition:height .5s}
 .bars .b em{font-style:normal;font-size:10px;color:var(--ink2);margin-bottom:3px}
 .verTag{font-size:11px;font-weight:600;color:var(--mute);margin-left:6px}
 @media print{
@@ -222,8 +244,7 @@ const $=id=>document.getElementById(id);
 const enc=new TextEncoder(), dec=new TextDecoder();
 let tab='home', newType='months';
 let data=fresh();
-function fresh(){return{limit:10000,loans:[],history:[],nextId:1,defRate:5,lateFee:100,recovery:null,lenderName:'',msgLang:'hi',autoLock:2,hiDigits:false}}
-
+function fresh(){return{limit:10000,loans:[],history:[],nextId:1,defRate:5,lateFee:100,recovery:null,lenderName:'',msgLang:'hi',autoLock:2,hiDigits:false,feeEvery:5,feeCap:0}}
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
 const toHi=s=>String(s).replace(/\d/g,d=>'०१२३४५६७८९'[d]);
 const money=n=>{const x='₹'+(Math.round(n*100)/100).toLocaleString('en-IN',{minimumFractionDigits:0,maximumFractionDigits:2});return data&&data.hiDigits?toHi(x):x};
@@ -326,19 +347,27 @@ function status(L){
 
 /* Apply late fee once per overdue instalment (idempotent). */
 function applyLateFees(){
- let changed=false;const t=today(),fee=feeOf();
+ let changed=false;const t=today(),fee=feeOf(),ev=feeEvery(),cap=feeCap();
  if(!(fee>0))return false;
  data.loans.forEach(L=>{
-  L.fees=L.fees||{};const w=L.waived||[];
+  L.fees=L.fees||{};L.feeN=L.feeN||{};const w=L.waived||[];
   let rows=statusRaw(L);
   for(let i=0;i<rows.length;i++){
    const r=rows[i];
-   if(r.due<t&&!L.fees[r.no]&&!w.includes(r.no)&&r.st!=='paid'){L.fees[r.no]=fee;changed=true;rows=statusRaw(L)}
+   if(!(r.due<t)||w.includes(r.no)||r.st==='paid')continue;
+   /* first fee the day after the due date, then again after every `ev` days until the instalment is paid */
+   const d=daysBetween(r.due,t),want=ev>0?1+Math.floor((d-1)/ev):1;
+   const have=L.feeN[r.no]!=null?L.feeN[r.no]:((L.fees[r.no]||0)>0?1:0);
+   if(want>have){
+    const cur=L.fees[r.no]||0;let add=(want-have)*fee;
+    if(cap>0)add=Math.max(0,Math.min(add,cap-cur));
+    L.feeN[r.no]=want;changed=true;
+    if(add>0){L.fees[r.no]=r2(cur+add);rows=statusRaw(L)}
+   }
   }
  });
  return changed;
 }
-
 function outstanding(L){
  const rows=status(L);
  return r2(rows.reduce((s,r)=>s+r.left,0));
@@ -359,10 +388,9 @@ const usedLimit=()=>r2(activeLoans().reduce((s,l)=>s+principalLeft(l),0));
 /* ---------- UI helpers ---------- */
 function toast(msg,act){
  const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');t.textContent=msg;
- if(act){const b=document.createElement('button');b.textContent=act.label;b.style.cssText='margin-left:12px;padding:6px 12px;background:#c9a24b;color:#0f2a2a';b.onclick=()=>{t.remove();act.fn()};t.append(b)}
+ if(act){const b=document.createElement('button');b.textContent=act.label;b.style.cssText='margin-left:12px;padding:6px 12px;background:var(--gold);color:var(--deep)';b.onclick=()=>{t.remove();act.fn()};t.append(b)}
  document.body.append(t);setTimeout(()=>t.remove(),act?7000:2600);
 }
-
 function sheet(inner,mode){
  endPrint();window._lockScrim=false;const o=$('overlay');
  const cls=mode==='pop'?'menu':mode==='side'?'side':'';
@@ -410,13 +438,14 @@ function viewHome(){
  }));
  overdue=r2(overdue);dueMonth=r2(dueMonth);
  let nextDue=null;act.forEach(L=>status(L).forEach(r=>{if(r.st!=='paid'&&r.due>=t&&(!nextDue||r.due<nextDue))nextDue=r.due}));
+ const feeTxt=`${money(feeOf())}${feeEvery()>0?' every '+feeEvery()+' days':' once'}`;
  return `
  <div class="card hero">
   <div class="lbl">Available credit</div><div class="amt" data-v="${avail}">${money(avail)}</div>
   <div class="meter"><i style="width:${pct}%"></i></div>
   <div class="two"><span>Lent out ${money(used)}</span><span>Limit ${money(data.limit)}</span></div>
  </div>
- ${overdue>0?`<div class="alert bad"><div>⚠</div><div><b>${money(overdue)} overdue.</b> Late fee of ${money(feeOf())} is added to each missed instalment.</div></div>`:''}
+ ${overdue>0?`<div class="alert bad"><div>⚠</div><div><b>${money(overdue)} overdue.</b> A late fee of ${feeTxt} is added to each unpaid instalment.</div></div>`:''}
  ${dueMonth>0?`<div class="alert warn"><div>◔</div><div><b>${money(dueMonth)} due this month.</b></div></div>`:''}
  ${recoveryBanner()}
  ${backupBanner()}
@@ -428,30 +457,53 @@ function viewHome(){
   <div class="stat"><span>Payments received</span><b>${money(totalPaid)}</b></div>
   <div class="stat"><span>Active / completed</span><b>${act.length} / ${doneLoans().length}</b></div>
  </div>
- <p class="small" style="margin-top:12px">Default interest ${data.defRate!=null?data.defRate:DEF_RATE}% a month · EMI day is set for each loan · Late fee ${money(feeOf())}</p></div>
+ <p class="small" style="margin-top:12px">Default interest ${data.defRate!=null?data.defRate:DEF_RATE}% a month · EMI day is set for each loan · Late fee ${feeTxt}</p></div>
  ${earnCard()}`;
 }
-
 function viewNew(){
- return `<div class="card"><h2>New loan</h2>
- <label for="nName">Borrower or purpose (optional)</label><input id="nName" placeholder="Example: Sunita, shop stock">
- <label for="nPhone">Phone number (optional)</label><input id="nPhone" type="tel" inputmode="tel" placeholder="Example: 98765 43210">
- <label for="nAddr">Borrower address (optional)</label><input id="nAddr" placeholder="House no., area, city">
- <label for="nAad">Aadhaar number (optional)</label><input id="nAad" inputmode="numeric" maxlength="14" placeholder="12 digits">
- <label for="nAmt">Loan amount (₹)</label><input id="nAmt" type="number" inputmode="decimal" min="1" placeholder="Example: 5000">
- <label for="nRate">Interest per month (%)</label><input id="nRate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="${data.defRate!=null?data.defRate:DEF_RATE}">
- <p class="small" style="margin:5px 2px 0">Filled from your default. Change it only for this loan if needed.</p>
- <label>Duration type</label>
- <div class="seg" id="seg"><button data-t="months" class="${newType==='months'?'on':''}">Months</button><button data-t="days" class="${newType==='days'?'on':''}">Days (10 to 30)</button></div>
- <label for="nDur" id="durLbl">${newType==='months'?'Repayment period (1 to 12 months)':'Repayment period (10 to 30 days)'}</label>
- <input id="nDur" type="number" inputmode="numeric" value="${newType==='months'?6:15}">
- ${newType==='months'?`<label for="nMethod">Interest method</label><select id="nMethod"><option value="reducing">Reducing balance (interest on what is left)</option><option value="flat">Flat (interest on the full amount)</option></select>
- <label for="nDay">EMI due day of the month (1 to 28)</label><input id="nDay" type="number" inputmode="numeric" min="1" max="28" value="${window._lastDay||DUE_DAY}"><p class="small" style="margin:5px 2px 0">Ask the borrower which date suits them. The first EMI falls in the month after the start date.</p>`:''}
- <label for="nStart">Loan start date</label><input id="nStart" type="date" value="${today()}">
- <div class="preview" id="prev">Enter an amount to see the estimate.</div>
- <button class="gold full" id="addBtn">Add loan</button></div>`;
+ const st=window._step||1,g=(k,def)=>esc(draftVal(k,def));
+ const stepper=`<div class="stepper">${STEPS.map((s,i)=>`<div class="stp${i+1===st?' on':i+1<st?' done':''}"><i>${i+1<st?'✓':i+1}</i><span>${s}</span></div>`).join('')}</div>`;
+ let body='',nav='';
+ if(st===1){
+  body=`<h3 class="stepTitle">Who is the borrower?</h3>
+  <label for="nName">Name or purpose (optional)</label><input id="nName" value="${g('nName','')}" placeholder="Example: Sunita, shop stock">
+  <label for="nPhone">Phone number (optional)</label><input id="nPhone" type="tel" inputmode="tel" value="${g('nPhone','')}" placeholder="Example: 98765 XXXXX">
+  <label for="nAddr">Address (optional)</label><input id="nAddr" value="${g('nAddr','')}" placeholder="House no., area, city">
+  <label for="nAad">Aadhaar number (optional)</label><input id="nAad" inputmode="numeric" maxlength="14" value="${g('nAad','')}" placeholder="12 digits">`;
+  nav=`<button class="gold full" id="wzNext">Next: loan amount</button>`;
+ }else if(st===2){
+  const amt=Number(draftVal('nAmt',0)),mm=maxMonths(amt);
+  body=`<h3 class="stepTitle">How much, and for how long?</h3>
+  <label for="nAmt">Loan amount (₹)</label><input id="nAmt" type="number" inputmode="decimal" min="1" value="${g('nAmt','')}" placeholder="Example: 5000">
+  <label>Duration type</label>
+  <div class="seg" id="seg"><button data-t="months" class="${newType==='months'?'on':''}">Months</button><button data-t="days" class="${newType==='days'?'on':''}">Days (10 to 30)</button></div>
+  <label for="nDur" id="durLbl">${newType==='months'?'Repayment period (1 to '+mm+' months)':'Repayment period (10 to 30 days)'}</label>
+  <input id="nDur" type="number" inputmode="numeric" value="${g('nDur',newType==='months'?6:15)}">
+  ${newType==='months'?`<p class="small" style="margin:5px 2px 0">Up to 12 months. For an amount above ₹10,000, up to 24 months.</p>
+  <label for="nMethod">Interest method</label><select id="nMethod"><option value="reducing"${draftVal('nMethod','reducing')==='reducing'?' selected':''}>Reducing balance (interest on what is left)</option><option value="flat"${draftVal('nMethod','reducing')==='flat'?' selected':''}>Flat (interest on the full amount)</option></select>`:''}`;
+  nav=`<div class="row" style="margin-top:12px"><button class="soft" id="wzBack">Back</button><button class="gold" id="wzNext">Next: interest and dates</button></div>`;
+ }else if(st===3){
+  body=`<h3 class="stepTitle">Interest and dates</h3>
+  <label for="nRate">Interest per month (%)</label><input id="nRate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="${g('nRate',data.defRate!=null?data.defRate:DEF_RATE)}">
+  <p class="small" style="margin:5px 2px 0">Filled from your default. Change it only for this loan if needed.</p>
+  ${newType==='months'?`<label for="nDay">EMI due day of the month (1 to 28)</label><input id="nDay" type="number" inputmode="numeric" min="1" max="28" value="${g('nDay',window._lastDay||DUE_DAY)}"><p class="small" style="margin:5px 2px 0">Ask the borrower which date suits them. The first EMI falls in the month after the start date.</p>`:''}
+  <label for="nStart">Loan given on (date and time)</label><input id="nStart" type="datetime-local" value="${g('nStart',nowLocal())}">
+  <div class="preview" id="prev"></div>`;
+  nav=`<div class="row" style="margin-top:12px"><button class="soft" id="wzBack">Back</button><button class="gold" id="wzNext">Next: review</button></div>`;
+ }else{
+  const r=draftLoan();
+  if(r.error){body=`<h3 class="stepTitle">Review</h3><p class="err" aria-live="polite">${esc(r.error)}</p>`;nav=`<button class="soft full" id="wzBack">Back</button>`}
+  else{
+   const L=r.L,avail=r2(data.limit-usedLimit());
+   const rows=[['Borrower',esc(L.name||'-')],['Phone',esc(L.phone||'-')],['Address',esc(L.address||'-')],['Aadhaar',L.aadhaar?'XXXX XXXX '+L.aadhaar.slice(-4):'-'],['Loan amount',money(L.amount)],
+    ['Repayment',L.type==='days'?L.days+' days':L.months+' months'],['Interest',r2(rateOf(L)*100)+'% a month'+(L.method==='flat'?' (flat)':'')],...(L.type==='months'?[['EMI due day',ordinal(L.dueDay)+' of the month']]:[]),['Loan given',fmtD(L.start,L.startTime)]];
+   body=`<h3 class="stepTitle">Review and add</h3><div class="kv">${rows.map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
+   <div class="preview">${estimateHtml(L)}</div>${L.amount>avail?`<p class="err" aria-live="polite" style="min-height:0">This is above your available credit (${money(Math.max(0,avail))}). Raise the credit limit in Settings first.</p>`:''}`;
+   nav=`<div class="row" style="margin-top:12px"><button class="soft" id="wzBack">Back</button><button class="gold" id="addBtn">Add loan</button></div>`;
+  }
+ }
+ return `<div class="card"><h2>New loan</h2>${stepper}${body}${nav}</div>`;
 }
-
 function scheduleTable(L){
  const rows=status(L);
  return `<div class="tl"><table class="sched"><thead><tr><th>#</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead><tbody>${
@@ -465,7 +517,7 @@ function loanCard(L,done){
  const waivable=rows.some(r=>r.fee>0&&r.st!=='paid');
  const badgeHtml=done?(L.restructuredTo?`<span class="badge b-info">Restructured to #${L.restructuredTo}</span>`:'<span class="badge b-ok">Completed</span>'):next&&next.st==='overdue'?'<span class="badge b-bad">Overdue</span>':'<span class="badge b-info">Active</span>';
  return `<div class="loan" data-loan="${L.id}">
-  <div class="head"><div><h3>Loan #${L.id}${L.name?' · '+esc(L.name):''}</h3><div class="small">${money(L.amount)} for ${dur} at ${r2(rateOf(L)*100)}% a month${L.method==='flat'?' (flat)':''} · started ${fmt(L.start)}</div>${L.phone?`<a class="call" href="tel:${L.phone.replace(/[^+\d]/g,'')}">📞 ${esc(L.phone)}</a>`:''}</div>
+  <div class="head"><div><h3>Loan #${L.id}${L.name?' · '+esc(L.name):''}</h3><div class="small">${money(L.amount)} for ${dur} at ${r2(rateOf(L)*100)}% a month${L.method==='flat'?' (flat)':''} · given ${fmtD(L.start,L.startTime)}</div>${L.phone?`<a class="call" href="tel:${L.phone.replace(/[^+\d]/g,'')}">📞 ${esc(L.phone)}</a>`:''}</div>
   ${badgeHtml}</div>
   <div class="kv">
    <div><span>Remaining balance</span><b>${money(out)}</b></div>
@@ -475,7 +527,7 @@ function loanCard(L,done){
    ${!done&&next?`<div><span>Next amount</span><b>${money(next.left)}</b></div>`:''}
   </div>
   ${!done?`<div class="two-col"><div><label style="margin-top:0">Amount received (₹)</label><input type="number" inputmode="decimal" min="1" id="pa${L.id}" placeholder="${next?next.left:''}"></div>
-  <div><label style="margin-top:0">Date received</label><input type="date" id="pd${L.id}" value="${today()}" max="${today()}"></div></div>
+  <div><label style="margin-top:0">Date and time received</label><input type="datetime-local" id="pd${L.id}" value="${nowLocal()}" max="${nowLocal()}"></div></div>
   <button class="gold full" data-pay="${L.id}">Record payment</button>
   <button class="soft full" data-settle="${L.id}">Pay off completely</button>`:''}
   <details class="more"><summary>More actions</summary><div class="actgrid">
@@ -489,7 +541,6 @@ function loanCard(L,done){
   <details><summary>Payment schedule</summary>${scheduleTable(L)}</details>
  </div>`;
 }
-
 function viewLoans(){
  const q=(window._q||'').trim().toLowerCase(),qd=q.replace(/\D/g,'');
  const match=L=>!q||String(L.id)===q.replace('#','')||(L.name||'').toLowerCase().includes(q)||(qd.length>=3&&(L.phone||'').replace(/\D/g,'').includes(qd));
@@ -513,15 +564,14 @@ function viewLoans(){
 function viewHistory(){
  const h=data.history;
  return `<div class="card"><h2>Payment history</h2>${h.length?h.map(x=>x.kind==='restructure'
-  ?`<div class="hist"><div class="t"><b>Restructured</b><span>Loan #${x.loan}</span></div><div class="s">${fmt(x.date)} · ${money(x.credit)} moved into new loan #${x.toLoan}</div></div>`
+  ?`<div class="hist"><div class="t"><b>Restructured</b><span>Loan #${x.loan}</span></div><div class="s">${fmtD(x.date,x.time)} · ${money(x.credit)} moved into new loan #${x.toLoan}</div></div>`
   :`<div class="hist"><div class="t"><b>${money(x.paid)}</b><span>Loan #${x.loan}</span></div>
-  <div class="s">${fmt(x.date)} · Interest ${money(x.interest)} · Principal ${money(x.principal)}${x.fee?' · Late fee '+money(x.fee):''}${x.early?' · Paid off early':''}</div>
+  <div class="s">${fmtD(x.date,x.time)} · Interest ${money(x.interest)} · Principal ${money(x.principal)}${x.fee?' · Late fee '+money(x.fee):''}${x.early?' · Paid off early':''}</div>
   <div class="row" style="margin-top:7px"><button class="soft" style="padding:7px 12px;font-size:12px" data-rcpt="${x.id}">Receipt</button><button class="soft" style="padding:7px 12px;font-size:12px" data-undo="${x.id}">Undo this payment</button></div></div>`).join(''):'<p class="muted">No payments recorded yet.</p>'}</div>`;
 }
-
 function render(){
  if(applyLateFees())save();
- const v={home:viewHome,new:viewNew,loans:viewLoans,history:viewHistory}[tab]();
+ const v={home:viewHome,new:viewNew,loans:viewLoans,history:viewHistory,settings:viewSettings,about:viewAbout}[tab]();
  const changed=window._lastTab!==tab;window._lastTab=tab;
  $('view').innerHTML=v;
  $('view').classList.remove('view-in');
@@ -531,26 +581,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
  bind();
 }
-
 /* ---------- actions ---------- */
-function estimate(){
- const a=Number($('nAmt').value),d=Number($('nDur').value),s=$('nStart').value||today(),rt=Number($('nRate').value);
- const p=$('prev');
- if(!(rt>=0&&rt<=30)){p.innerHTML='Interest must be between 0 and 30 percent a month.';return}
- if(!(a>0)||!(d>0)){p.innerHTML='Enter an amount to see the estimate.';return}
- if(newType==='months'){
-  if(d<1||d>12||!Number.isInteger(d)){p.innerHTML='Months must be a whole number from 1 to 12.';return}
-  const dd=$('nDay')?Number($('nDay').value):DUE_DAY;
-  if(!(Number.isInteger(dd)&&dd>=1&&dd<=28)){p.innerHTML='EMI day must be a whole number from 1 to 28.';return}
-  const L={type:'months',amount:a,months:d,start:s,rate:rt,dueDay:dd,method:($('nMethod')&&$('nMethod').value==='flat')?'flat':undefined},sch=buildSchedule(L);
-  const ti=r2(sch.reduce((x,r)=>x+r.interest,0));
-  p.innerHTML=`Monthly EMI <b>${money(sch[0].emi)}</b><br>Total interest <b>${money(ti)}</b> · Total repayment <b>${money(r2(a+ti))}</b><br>First instalment on <b>${fmt(sch[0].due)}</b>, last on <b>${fmt(sch[sch.length-1].due)}</b>`;
- }else{
-  if(d<10||d>30||!Number.isInteger(d)){p.innerHTML='Days must be a whole number from 10 to 30.';return}
-  const L={type:'days',amount:a,days:d,start:s,rate:rt},r=buildSchedule(L)[0];
-  p.innerHTML=`Interest for ${d} days <b>${money(r.interest)}</b><br>Total repayment <b>${money(r.emi)}</b> in one payment on <b>${fmt(r.due)}</b>`;
- }
-}
 
 function bind(){
  if(tab==='home'){
@@ -559,10 +590,11 @@ function bind(){
   document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>waRemind(Number(b.dataset.wa)));
  }
  if(tab==='new'){
-  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{saveDraft();newType=b.dataset.t;window._typeChanged=true;render()});
-  restoreDraft(window._typeChanged);window._typeChanged=false;
-  DRAFT_IDS.forEach(i=>{const e=$(i);if(e){e.addEventListener('input',()=>{saveDraft();estimate()});e.addEventListener('change',()=>{saveDraft();estimate()})}});
-  estimate();$('addBtn').onclick=addLoan;
+  DRAFT_IDS.forEach(i=>{const e=$(i);if(e){e.addEventListener('input',wizLive);e.addEventListener('change',wizLive)}});
+  saveDraft();wizLive();
+  document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{saveDraft();newType=b.dataset.t;const d=window._draft;delete d.nDur;delete d.nDay;delete d.nMethod;render()});
+  const nx=$('wzNext'),bk=$('wzBack'),ad=$('addBtn');
+  if(nx)nx.onclick=wizNext;if(bk)bk.onclick=wizBack;if(ad)ad.onclick=addLoan;
  }
  if(tab==='loans'){
   let tmr=null;
@@ -584,32 +616,27 @@ function bind(){
   document.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>undoAsk(Number(b.dataset.undo)));
   document.querySelectorAll('[data-rcpt]').forEach(b=>b.onclick=()=>showReceipt(Number(b.dataset.rcpt)));
  }
+ if(tab==='settings')bindSettings();
 }
-
 async function addLoan(){
- const amount=r2(Number($('nAmt').value)),d=Number($('nDur').value),start=$('nStart').value||today(),rate=Number($('nRate').value);
- if(!(amount>0))return toast('Enter a loan amount.');
- const aad=$('nAad').value.replace(/\D/g,'');
- if(aad&&aad.length!==12)return toast('Aadhaar must have 12 digits, or leave it empty.');
- if(!(rate>=0&&rate<=30))return toast('Interest must be 0 to 30 percent.');
- if(newType==='months'&&!(Number.isInteger(d)&&d>=1&&d<=12))return toast('Months must be 1 to 12.');
- const dueDay=newType==='months'?Number($('nDay').value):null;
- if(newType==='months'&&!(Number.isInteger(dueDay)&&dueDay>=1&&dueDay<=28))return toast('EMI day must be 1 to 28.');
- if(newType==='days'&&!(Number.isInteger(d)&&d>=10&&d<=30))return toast('Days must be 10 to 30.');
- if(amount>r2(data.limit-usedLimit()))return toast('Not enough available credit. Raise the limit in the menu.');
- const L={id:data.nextId++,name:$('nName').value.trim(),phone:$('nPhone').value.trim(),address:$('nAddr').value.trim(),aadhaar:aad,rate,dueDay,type:newType,amount,start,totalPaid:0,fees:{},created:new Date().toISOString()};
- if(newType==='months'){L.months=d;window._lastDay=dueDay;if($('nMethod')&&$('nMethod').value==='flat')L.method='flat'}else L.days=d;
- data.loans.push(L);window._draft=null;await save();tab='loans';window._flashId=L.id;toast('Loan #'+L.id+' added.');render();
+ saveDraft();const r=draftLoan();
+ if(r.error){toast(r.error);window._step=r.step;render();return}
+ const L=r.L;
+ if(L.amount>r2(data.limit-usedLimit()))return toast('Not enough available credit. Raise the limit in Settings.');
+ L.id=data.nextId++;L.created=new Date().toISOString();
+ if(L.type==='months')window._lastDay=L.dueDay;
+ data.loans.push(L);window._draft=null;window._step=1;
+ await save();tab='loans';window._flashId=L.id;toast('Loan #'+L.id+' added.');render();
 }
-
 function payAsk(id){
- const L=data.loans.find(x=>x.id===id);const v=r2(Number($('pa'+id).value)),date=$('pd'+id).value||today();
+ const L=data.loans.find(x=>x.id===id);const v=r2(Number($('pa'+id).value)),dt=splitDT($('pd'+id).value);
  if(!(v>0))return toast('Enter the amount received.');
+ if(dt.date+'T'+(dt.time||'00:00')>nowLocal())return toast('The payment time cannot be in the future.');
  const out=outstanding(L);
  if(v>out+0.005)return toast('That is more than the '+money(out)+' still due.');
- confirmBox('Record this payment?',`${money(v)} received on ${fmt(date)} for loan #${id}.`,'Record payment',()=>doPay(id,v,date));
+ confirmBox('Record this payment?',`${money(v)} received on ${fmtD(dt.date,dt.time)} for loan #${id}.`,'Record payment',()=>doPay(id,v,dt.date,dt.time));
 }
-async function doPay(id,v,date){
+async function doPay(id,v,date,time){
  const L=data.loans.find(x=>x.id===id);
  const before=status(L);
  /* split into late fee / interest / principal using the instalments this payment clears */
@@ -625,7 +652,7 @@ async function doPay(id,v,date){
  }
  L.totalPaid=r2((L.totalPaid||0)+v);
  const hid=Date.now();
- data.history.unshift({id:hid,date,loan:id,paid:v,fee:r2(fee),interest:r2(interest),principal:r2(principal),bal:outstanding(L)});
+ data.history.unshift({id:hid,date,time:time||'',loan:id,paid:v,fee:r2(fee),interest:r2(interest),principal:r2(principal),bal:outstanding(L)});
  if(isDone(L))L.doneOn=date;
  await save();window._flashId=id;toast(isDone(L)?'Loan #'+id+' is fully paid.':'Payment recorded.');render();showReceipt(hid);
 }
@@ -661,21 +688,21 @@ function settleFigure(L,date){
 
 function settleAsk(id){
  const L=data.loans.find(x=>x.id===id);
- sheet(`<h2>Pay off loan #${id}</h2><p class="muted">If the full amount is received on the date below, this clears the loan. Instalments already due are included in full.</p>
+ sheet(`<h2>Pay off loan #${id}</h2><p class="muted">If the full amount is received at the time below, this clears the loan. Instalments already due are included in full.</p>
  <div id="sfig"></div>
- <label for="sd">Date received</label><input id="sd" type="date" value="${today()}" max="${today()}" min="${L.start}">
+ <label for="sd">Date and time received</label><input id="sd" type="datetime-local" value="${nowLocal()}" max="${nowLocal()}" min="${L.start}T00:00">
  <div class="row" style="margin-top:14px"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Record</button></div>`,'side');
+ const dt=()=>splitDT($('sd').value||nowLocal());
  const upd=()=>{
-  const f=settleFigure(L,$('sd').value||today());
+  const f=settleFigure(L,dt().date);
   $('sfig').innerHTML=`<div class="kv"><div><span>Overdue instalments</span><b>${money(f.overdue)}</b></div><div><span>Principal left</span><b>${money(f.prin)}</b></div><div><span>Interest included</span><b>${money(f.interest)}</b></div><div><span>Late fees included</span><b>${money(f.fees)}</b></div></div><p style="font-size:16px;margin:4px 0 0"><b>Total to receive: ${money(f.total)}</b></p>`;
   $('ok').textContent='Record '+money(f.total);
  };
  $('sd').addEventListener('input',upd);upd();
  $('x').onclick=closeSheet;
- $('ok').onclick=async()=>{const d=$('sd').value||today(),f=settleFigure(L,d);closeSheet();await doSettle(id,f.total,d)};
+ $('ok').onclick=async()=>{const d=dt(),f=settleFigure(L,d.date);closeSheet();await doSettle(id,f.total,d.date,d.time)};
 }
-
-async function doSettle(id,total,date){
+async function doSettle(id,total,date,time){
  const L=data.loans.find(x=>x.id===id);
  /* If the payoff figure is lower than what the schedule would still collect, the difference is forgiven. `credit` remembers how much was added to total paid, so Undo restores exactly that. */
  const out=outstanding(L),pay=Math.min(total,out);
@@ -684,13 +711,12 @@ async function doSettle(id,total,date){
  L.totalPaid=r2((L.totalPaid||0)+out);
  L.doneOn=date;L.settledEarly=true;
  const hid=Date.now();
- data.history.unshift({id:hid,bal:0,date,loan:id,paid:pay,credit:out,fee:r2(fee),interest,principal:prin,early:true,waived:r2(Math.max(0,out-pay))});
+ data.history.unshift({id:hid,bal:0,date,time:time||'',loan:id,paid:pay,credit:out,fee:r2(fee),interest,principal:prin,early:true,waived:r2(Math.max(0,out-pay))});
  await save();toast('Loan #'+id+' paid off.');window._flashId=id;render();showReceipt(hid);
 }
-
 /* ---------- statement ---------- */
 /* ====================== Model 0.7 additions ====================== */
-const VERSION='0.8';
+const VERSION='0.9';
 let _idle=null,_hiddenAt=0;
 const LNG=()=>(data&&data.msgLang)||'hi';
 const fmtL=(s,l)=>{const x=parse(s).toLocaleDateString(l==='hi'?'hi-IN':'en-IN',{day:'numeric',month:'short',year:'numeric'});return data&&data.hiDigits?toHi(x):x};
@@ -728,10 +754,10 @@ function schTable(L,l){
 function statement(id){
  const L=data.loans.find(x=>x.id===id),l=LNG(),B=LB[l],pays=data.history.filter(h=>h.loan===id).slice().reverse();
  const term=L.type==='days'?L.days+' '+B.days:L.months+' '+B.months;
- const paper=paperHead(B.stmt,B.loan+' #'+L.id,fmtL(today(),l))
-  +kvTable([[B.borrower,esc(L.name||'-')],[B.amount,money(L.amount)],[B.rate,r2(rateOf(L)*100)+B.perM],[B.term,term],[B.started,fmtL(L.start,l)],[B.paid,money(L.totalPaid||0)],[B.bal,'<b>'+money(outstanding(L))+'</b>']])
+ const paper=paperHead(B.stmt,B.loan+' #'+L.id,fmtDT(today(),'',l))
+  +kvTable([[B.borrower,esc(L.name||'-')],[B.amount,money(L.amount)],[B.rate,r2(rateOf(L)*100)+B.perM],[B.term,term],[B.started,fmtDT(L.start,L.startTime,l)],[B.paid,money(L.totalPaid||0)],[B.bal,'<b>'+money(outstanding(L))+'</b>']])
   +`<h4>${B.inst}</h4>`+schTable(L,l)
-  +`<h4>${B.pays}</h4>`+(pays.length?`<table>${pays.map(h=>`<tr><td>${fmtL(h.date,l)}</td><td>${money(h.paid)}</td></tr>`).join('')}</table>`:`<p>${B.none}</p>`);
+  +`<h4>${B.pays}</h4>`+(pays.length?`<table>${pays.map(h=>`<tr><td>${fmtDT(h.date,h.time,l)}</td><td>${money(h.paid)}</td></tr>`).join('')}</table>`:`<p>${B.none}</p>`);
  openDoc(paper,{share:()=>shareText('Statement',stmtText(L,l))});
 }
 function stmtText(L,l){
@@ -745,14 +771,14 @@ function stmtText(L,l){
 /* ---------- receipt ---------- */
 function receiptPaper(h,l){
  const L=data.loans.find(x=>x.id===h.loan)||{},B=LB[l];
- return paperHead(B.rcpt,'R-'+String(h.id).slice(-6),fmtL(h.date,l))
+ return paperHead(B.rcpt,'R-'+String(h.id).slice(-6),fmtDT(h.date,h.time,l))
   +kvTable([[B.from,esc(L.name||'-')],[B.loan,'#'+h.loan],[B.amt,'<b>'+money(h.paid)+'</b>'],[B.interest,money(h.interest)],[B.principal,money(h.principal)],...(h.fee?[[B.fee,money(h.fee)]]:[]),...(h.bal!=null?[[B.balAfter,money(h.bal)]]:[])])
   +`<p style="margin-top:14px;text-align:center">${B.thanks}</p><div class="sigrow"><div class="sig"><div class="line">${data.lenderSig?`<img src="${data.lenderSig}" alt="">`:''}</div>${B.recv}${data.lenderName?' ('+esc(data.lenderName)+')':''}</div></div>`;
 }
 function receiptText(h,l){
  const L=data.loans.find(x=>x.id===h.loan)||{},hi=l==='hi';
  return [hi?'Personal Credit Bank – भुगतान की रसीद':'Personal Credit Bank – Payment receipt',
-  (hi?'तारीख: ':'Date: ')+fmtL(h.date,l),(hi?'किससे: ':'From: ')+(L.name||'-'),(hi?'ऋण #':'Loan #')+h.loan,
+  (hi?'तारीख: ':'Date: ')+fmtDT(h.date,h.time,l),(hi?'किससे: ':'From: ')+(L.name||'-'),(hi?'ऋण #':'Loan #')+h.loan,
   (hi?'मिली राशि: ':'Amount received: ')+money(h.paid),
   (hi?'ब्याज ':'Interest ')+money(h.interest)+(hi?', मूलधन ':', principal ')+money(h.principal)+(h.fee?(hi?', देर शुल्क ':', late fee ')+money(h.fee):''),
   ...(h.bal!=null?[(hi?'इसके बाद बाकी: ':'Balance after this: ')+money(h.bal)]:[]),
@@ -767,12 +793,11 @@ function remindText(L,r,l){
  const n=L.name||'',a=money(r.left),dt=fmtL(r.due,l),d=daysBetween(today(),r.due),ld=data.lenderName?' ('+data.lenderName+')':'';
  let when;
  if(l==='hi')when=d<0?`आपकी ${a} की किस्त ${dt} को देय थी और ${-d} दिन से बकाया है (देर शुल्क सहित)`:d===0?`आपकी ${a} की किस्त आज देय है`:d===1?`आपकी ${a} की किस्त कल (${dt}) देय है`:`आपकी ${a} की किस्त ${d} दिन बाद, ${dt} को देय है`;
- else when=d<0?`Your instalment of ${a} was due on ${dt} and is ${-d} day${-d>1?'s':''} overdue (including the late fee)`:d===0?`Your instalment of ${a} is due today`:d===1?`Your instalment of ${a} is due tomorrow (${dt})`:`Your instalment of ${a} is due in ${d} days, on ${dt}`;
+ else when=d<0?`Your instalment of ${a} was due on ${dt} and is ${-d} day${-d>1?'s':''} overdue (including late fees)`:d===0?`Your instalment of ${a} is due today`:d===1?`Your instalment of ${a} is due tomorrow (${dt})`:`Your instalment of ${a} is due in ${d} days, on ${dt}`;
  return l==='hi'
-  ?`नमस्ते ${n},\n${when} (ऋण #${L.id})।\nकृपया समय पर भुगतान करें। धन्यवाद।\n– Personal Credit Bank${ld}`
-  :`Hello ${n},\n${when} (loan #${L.id}).\nPlease pay on time. Thank you.\n– Personal Credit Bank${ld}`;
+  ?`नमस्ते ${n},\n${when}।\nकृपया समय पर भुगतान करें। धन्यवाद।\n– Personal Credit Bank${ld}`
+  :`Hello ${n},\n${when}.\nPlease pay on time. Thank you.\n– Personal Credit Bank${ld}`;
 }
-
 function waLink(phone,text){
  let d=(phone||'').replace(/\D/g,'');
  if(d.length===10)d='91'+d;else if(d.length===11&&d[0]==='0')d='91'+d.slice(1);
@@ -787,7 +812,7 @@ function agrParts(L,l){
  const hi=l==='hi',sch=buildSchedule(L),f=sch[0],z=sch[sch.length-1],D=x=>fmtL(x,l);
  const ti=r2(sch.reduce((s,r)=>s+r.interest,0)),rate=r2(rateOf(L)*100),fee=feeOf();
  const term=L.type==='days'?L.days+(hi?' दिन':' days'):L.months+(hi?' महीने':' months');
- const rows=[[hi?'ऋण की राशि':'Loan amount',money(L.amount)],[hi?'ब्याज दर':'Interest rate',rate+(hi?'% प्रति माह':'% per month')],[hi?'अवधि':'Term',term],[hi?'ऋण की तारीख़':'Date of loan',D(L.start)]];
+ const rows=[[hi?'ऋण की राशि':'Loan amount',money(L.amount)],[hi?'ब्याज दर':'Interest rate',rate+(hi?'% प्रति माह':'% per month')],[hi?'अवधि':'Term',term],[hi?'ऋण की तारीख़':'Date of loan',D(L.start)+(L.startTime?', '+fmtTime(L.startTime):'')]];
  if(L.type==='days'){
   rows.push([hi?'वापसी':'Repayment',(hi?'एक बार में ':'One payment of ')+money(f.emi)+(hi?', तारीख़ ':' on ')+D(f.due)]);
   rows.push([hi?'कुल ब्याज':'Total interest',money(ti)]);
@@ -798,12 +823,12 @@ function agrParts(L,l){
   rows.push([hi?'कुल ब्याज':'Total interest',money(ti)]);
   rows.push([hi?'कुल वापसी':'Total repayment',money(r2(L.amount+ti))]);
  }
- rows.push([hi?'देर से भुगतान पर शुल्क':'Late fee',money(fee)+(hi?' प्रति छूटी किस्त':' per missed instalment')]);
+ rows.push([hi?'देर से भुगतान पर शुल्क':'Late fee',money(fee)+(hi?' प्रति छूटी किस्त':' per missed instalment')+(feeEvery()>0?(hi?', हर '+feeEvery()+' दिन में दोहराया जाएगा':', repeated every '+feeEvery()+' days until paid'):'')+(feeCap()>0?(hi?' (एक किस्त पर अधिकतम '+money(feeCap())+')':' (at most '+money(feeCap())+' per instalment)'):'')]);
  const aad=L.aadhaar?(L.aadhaarFull?L.aadhaar.replace(/(\d{4})(?=\d)/g,'$1 '):'XXXX XXXX '+L.aadhaar.slice(-4)):'';
  const clauses=[
   hi?'ऋणदाता ने ऋणी को ऊपर लिखी राशि दी है, और ऋणी इसे प्राप्त करना स्वीकार करता/करती है।':'The Lender has given the Borrower the loan amount stated above, and the Borrower confirms receiving it.',
   hi?'ऋणी मूलधन और ब्याज को ऊपर लिखे अनुसार तय तारीख़ों पर लौटाएगा/लौटाएगी।':'The Borrower will repay the principal and interest on the dates stated above.',
-  hi?`किस्त तय तारीख़ तक न चुकाने पर प्रत्येक छूटी किस्त पर ${money(fee)} देर शुल्क लगेगा, और बकाया राशि फिर भी देनी होगी।`:`If an instalment is not paid by its due date, a late fee of ${money(fee)} applies to each missed instalment, and the amount due must still be paid.`,
+  hi?`किस्त तय तारीख़ तक न चुकाने पर प्रत्येक छूटी किस्त पर ${money(fee)} देर शुल्क लगेगा${feeEvery()>0?' और किस्त चुकाए जाने तक हर '+feeEvery()+' दिन में यह शुल्क फिर से जुड़ेगा':''}${feeCap()>0?' (एक किस्त पर अधिकतम '+money(feeCap())+')':''}। बकाया राशि फिर भी देनी होगी।`:`If an instalment is not paid by its due date, a late fee of ${money(fee)} applies to each missed instalment${feeEvery()>0?' and is added again after every '+feeEvery()+' days until the instalment is paid':''}${feeCap()>0?' (at most '+money(feeCap())+' per instalment)':''}. The amount due must still be paid.`,
   hi?'आंशिक भुगतान स्वीकार होगा और सबसे पुरानी बकाया किस्त में जोड़ा जाएगा। समय से पहले पूरा चुकाने पर बचा मूलधन और उस दिन तक का ब्याज देना होगा।':'Part payments are accepted and are applied to the oldest unpaid instalment first. If the loan is repaid early, the remaining principal plus interest up to that day is payable.',
   ...(L.terms?[(hi?'अन्य शर्तें: ':'Additional terms: ')+esc(L.terms).replace(/\n/g,'<br>')]:[]),
   hi?'दोनों पक्षों ने इस समझौते को पढ़ और समझ लिया है और अपनी इच्छा से इस पर हस्ताक्षर कर रहे हैं।':'Both parties have read and understood this agreement and sign it of their own free will.'
@@ -826,7 +851,7 @@ function agreementPaper(L,lang){
  const sigBox=(who,name,img)=>`<div class="sig"><div class="line">${img?`<img src="${img}" alt="">`:''}</div><b>${who}</b><br>${name}<br><span style="font-size:11px">${J('Date','तारीख़')}: ____________</span></div>`;
  return `<h1>PERSONAL CREDIT BANK</h1><div class="sub">(${lname})</div>
  <div style="text-align:center;font-weight:700;font-size:15px;margin:6px 0">${T('LOAN AGREEMENT','ऋण समझौता')}</div>
- <div class="meta"><span>${J('Agreement no.','समझौता क्रमांक')}: <b>${num}</b></span><span>${J('Date','तारीख़')}: ${ls.map(l=>fmtL(L.start,l)).join(' / ')}</span></div>
+ <div class="meta"><span>${J('Agreement no.','समझौता क्रमांक')}: <b>${num}</b></span><span>${J('Date','तारीख़')}: ${ls.map(l=>fmtL(L.start,l)).join(' / ')}${L.startTime?', '+fmtTime(L.startTime):''}</span></div>
  <h4>${J('Parties','पक्ष')}</h4>${parties}<h4>${J('Loan details','ऋण का विवरण')}</h4>${detail}<h4>${J('Terms','शर्तें')}</h4>${cls}${sched}
  <div class="sigrow">${sigBox(J('Lender','ऋणदाता'),'Personal Credit Bank'+(data.lenderName?' ('+esc(data.lenderName)+')':''),data.lenderSig)}${sigBox(J('Borrower','ऋणी'),esc(L.name||''),L.sigB)}</div>`;
 }
@@ -893,16 +918,19 @@ function peopleCard(){
  const g={};
  data.loans.forEach(L=>{
   if(!(L.name||L.phone))return;
-  const k=personKey(L),o=g[k]=g[k]||{key:k,name:L.name||L.phone,n:0,out:0,all:0};
+  const k=personKey(L),o=g[k]=g[k]||{key:k,name:L.name||L.phone,n:0,out:0,all:0,ls:[]};
   if(L.name&&o.name===L.phone)o.name=L.name;
-  o.all++;if(!isDone(L)){o.n++;o.out+=outstanding(L)}
+  o.ls.push(L);o.all++;if(!isDone(L)){o.n++;o.out+=outstanding(L)}
  });
  const arr=Object.values(g).sort((a,b)=>b.out-a.out);if(!arr.length)return '';
- return `<div class="card"><details><summary>Borrowers · ${arr.length}</summary>${arr.map(p=>`<div class="hist"><div class="t"><b>${esc(p.name)}</b><span>${p.out>0?money(r2(p.out)):'No dues'}</span></div><div class="s">${p.n} active · ${p.all} loan${p.all>1?'s':''} in total</div><button class="soft" style="margin-top:6px;padding:6px 12px;font-size:12px" data-prof="${esc(p.key)}">Open profile</button></div>`).join('')}</details></div>`;
+ return `<div class="card"><details><summary>Borrowers · ${arr.length}</summary>${arr.map(p=>{const rt=rateBorrower(p.ls);return `<div class="hist"><div class="t"><b>${esc(p.name)}</b><span>${p.out>0?money(r2(p.out)):'No dues'}</span></div><div class="s">${p.n} active · ${p.all} loan${p.all>1?'s':''} in total${rt?` · <span class="stars">${'★'.repeat(rt.k)}${'☆'.repeat(5-rt.k)}</span> ${rt.label}`:''}</div><button class="soft" style="margin-top:6px;padding:6px 12px;font-size:12px" data-prof="${esc(p.key)}">Open profile</button></div>`}).join('')}</details></div>`;
 }
-
 /* ---------- theme ---------- */
-function setThemeColor(){const m=document.querySelector('meta[name=theme-color]');if(m)m.content=document.documentElement.dataset.theme==='dark'?'#081413':'#0f2a2a'}
+function setThemeColor(){
+ const m=document.querySelector('meta[name=theme-color]');if(!m)return;
+ const cs=getComputedStyle(document.documentElement);
+ m.content=(document.documentElement.dataset.theme==='dark'?cs.getPropertyValue('--dbg'):cs.getPropertyValue('--deep')).trim()||'#0f2a2a';
+}
 function toggleTheme(){
  const cur=document.documentElement.dataset.theme==='dark'?'light':'dark';
  document.documentElement.dataset.theme=cur;try{localStorage.setItem('pcb_theme',cur)}catch(e){}setThemeColor();
@@ -935,10 +963,7 @@ function attFail(){
 /* ---------- new-loan form draft (survives switching Months/Days or leaving the tab) ---------- */
 const DRAFT_IDS=['nName','nPhone','nAddr','nAad','nAmt','nRate','nDur','nMethod','nDay','nStart'];
 function saveDraft(){const d=window._draft||(window._draft={});DRAFT_IDS.forEach(i=>{const e=$(i);if(e)d[i]=e.value})}
-function restoreDraft(keepDefaults){
- const d=window._draft;if(!d)return;
- DRAFT_IDS.forEach(i=>{const e=$(i);if(e&&d[i]!=null&&!(keepDefaults&&(i==='nDur'||i==='nDay'||i==='nMethod')))e.value=d[i]});
-}
+
 const addDaysIso=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
 /* ---------- home banners ---------- */
 function recoveryBanner(){
@@ -966,23 +991,24 @@ function waiveSheet(id){
 /* ---------- repeat a loan ---------- */
 function repeatLoan(id){
  const L=data.loans.find(x=>x.id===id);
- window._draft={nName:L.name||'',nPhone:L.phone||'',nAddr:L.address||'',nAad:L.aadhaar||'',nAmt:L.amount,nRate:r2(rateOf(L)*100),nDur:L.type==='days'?L.days:L.months,nDay:dayOf(L),nMethod:L.method==='flat'?'flat':'reducing'};
- newType=L.type;tab='new';window._typeChanged=false;window.scrollTo(0,0);render();toast('Details copied. Check them and add the loan.');
+ window._draft={nName:L.name||'',nPhone:L.phone||'',nAddr:L.address||'',nAad:L.aadhaar||'',nAmt:L.amount,nRate:r2(rateOf(L)*100),nDur:L.type==='days'?L.days:L.months,nDay:dayOf(L),nMethod:L.method==='flat'?'flat':'reducing',nStart:nowLocal()};
+ newType=L.type;window._step=4;tab='new';window.scrollTo(0,0);render();toast('Details copied. Check them and add the loan.');
 }
 /* ---------- restructure: today's payoff becomes a new loan on new terms ---------- */
 function restructureAsk(id){
- const L=data.loans.find(x=>x.id===id),f=settleFigure(L,today());
+ const L=data.loans.find(x=>x.id===id),f=settleFigure(L,today()),mm=maxMonths(f.total);
  sheet(`<h2>Restructure loan #${id}</h2>
  <p class="muted">Today's payoff amount, <b>${money(f.total)}</b> (overdue instalments, remaining principal and interest so far), becomes a new loan on new terms. This loan is then closed.</p>
- <label for="rs_m">New repayment period (1 to 12 months)</label><input id="rs_m" type="number" inputmode="numeric" value="6">
+ <label for="rs_m">New repayment period (1 to ${mm} months)</label><input id="rs_m" type="number" inputmode="numeric" value="6">
  <label for="rs_r">Interest per month (%)</label><input id="rs_r" type="number" inputmode="decimal" step="0.1" value="${r2(rateOf(L)*100)}">
  <label for="rs_d">EMI due day (1 to 28)</label><input id="rs_d" type="number" inputmode="numeric" value="${dayOf(L)}">
  <div class="preview" id="rs_p"></div><p class="err" aria-live="polite" id="rs_e"></p>
  <div class="row"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Restructure</button></div>
  <p class="small" style="margin-top:10px">This cannot be undone with the Undo button. Make a backup first if you are unsure.</p>`,'side');
+ const nt=splitDT(nowLocal());
  const get=()=>({m:Number($('rs_m').value),r:Number($('rs_r').value),d:Number($('rs_d').value)});
- const valid=v=>Number.isInteger(v.m)&&v.m>=1&&v.m<=12&&v.r>=0&&v.r<=30&&Number.isInteger(v.d)&&v.d>=1&&v.d<=28;
- const mk=v=>({type:'months',amount:f.total,months:v.m,start:today(),rate:v.r,dueDay:v.d,method:L.method==='flat'?'flat':undefined});
+ const valid=v=>Number.isInteger(v.m)&&v.m>=1&&v.m<=mm&&v.r>=0&&v.r<=30&&Number.isInteger(v.d)&&v.d>=1&&v.d<=28;
+ const mk=v=>({type:'months',amount:f.total,months:v.m,start:nt.date,startTime:nt.time,rate:v.r,dueDay:v.d,method:L.method==='flat'?'flat':undefined});
  const upd=()=>{const v=get();if(!valid(v)){$('rs_p').textContent='Check the months, interest and EMI day.';return}const sch=buildSchedule(mk(v));$('rs_p').innerHTML=`New EMI <b>${money(sch[0].emi)}</b> for ${v.m} months, first on <b>${fmt(sch[0].due)}</b>.`};
  ['rs_m','rs_r','rs_d'].forEach(i=>$(i).addEventListener('input',upd));upd();
  $('x').onclick=closeSheet;
@@ -990,13 +1016,13 @@ function restructureAsk(id){
   const v=get();if(!valid(v))return $('rs_e').textContent='Check the months, interest and EMI day.';
   if(!(f.total>0))return $('rs_e').textContent='Nothing is left to restructure.';
   const room=r2(data.limit-(usedLimit()-principalLeft(L)));
-  if(f.total>room)return $('rs_e').textContent='The new loan is above your credit limit. Raise the limit first.';
+  if(f.total>room)return $('rs_e').textContent='The new loan is above your credit limit. Raise the limit in Settings first.';
   const N=Object.assign(mk(v),{id:data.nextId++,name:L.name,phone:L.phone,address:L.address,aadhaar:L.aadhaar,totalPaid:0,fees:{},created:new Date().toISOString(),restructuredFrom:id});
   if(!N.method)delete N.method;
   const out=outstanding(L);
-  L.totalPaid=r2((L.totalPaid||0)+out);L.doneOn=today();L.restructuredTo=N.id;
+  L.totalPaid=r2((L.totalPaid||0)+out);L.doneOn=nt.date;L.restructuredTo=N.id;
   data.loans.push(N);
-  data.history.unshift({id:Date.now(),kind:'restructure',date:today(),loan:id,paid:0,credit:out,fee:0,interest:0,principal:0,toLoan:N.id,bal:0});
+  data.history.unshift({id:Date.now(),kind:'restructure',date:nt.date,time:nt.time,loan:id,paid:0,credit:out,fee:0,interest:0,principal:0,toLoan:N.id,bal:0});
   await save();closeSheet();tab='loans';window._flashId=N.id;toast('Loan #'+id+' restructured into loan #'+N.id+'.');render();
  };
 }
@@ -1004,13 +1030,14 @@ function restructureAsk(id){
 function profileSheet(key){
  const ls=data.loans.filter(L=>(L.name||L.phone)&&personKey(L)===key);if(!ls.length)return;
  const name=(ls.find(L=>L.name)||{}).name||ls[0].phone,phone=(ls.find(L=>L.phone)||{}).phone||'';
- let lent=0,paid=0,pend=0,past=0,late=0;const t=today();
- ls.forEach(L=>{lent+=L.amount;paid+=L.totalPaid||0;if(!isDone(L))pend+=outstanding(L);
-  status(L).forEach(r=>{if(r.due<=t){past++;if((L.fees&&L.fees[r.no]>0)||(L.waived||[]).includes(r.no))late++}})});
- const ontime=past?Math.round((past-late)/past*100)+'%':'-';
+ let lent=0,paid=0,pend=0;
+ ls.forEach(L=>{lent+=L.amount;paid+=L.totalPaid||0;if(!isDone(L))pend+=outstanding(L)});
+ const rt=rateBorrower(ls);
  sheet(`<h2>${esc(name)}</h2>${phone?`<a class="call" href="tel:${phone.replace(/[^+\d]/g,'')}">📞 ${esc(phone)}</a>`:''}
- <div class="kv" style="margin-top:12px"><div><span>Total lent</span><b>${money(lent)}</b></div><div><span>Total paid</span><b>${money(r2(paid))}</b></div><div><span>Still to receive</span><b>${money(r2(pend))}</b></div><div><span>On-time instalments</span><b>${ontime}</b></div></div>
+ <div class="ratebox">${rt?`<div class="stars">${'★'.repeat(rt.k)}${'☆'.repeat(5-rt.k)}</div><span class="badge ${rt.k>=4?'b-ok':rt.k===3?'b-warn':'b-bad'}">${rt.label}</span><div class="small" style="margin-top:6px">Paid on time: ${rt.on} of ${rt.n} instalments (${Math.round(rt.pct)}%)${rt.late?` · average delay ${Math.round(rt.avg)} days · longest ${rt.worst} days`:''}</div>`:'<span class="badge b-info">New borrower</span><div class="small" style="margin-top:6px">No instalment has fallen due yet, so there is no rating.</div>'}</div>
+ <div class="kv" style="margin-top:12px"><div><span>Total lent</span><b>${money(lent)}</b></div><div><span>Total paid</span><b>${money(r2(paid))}</b></div><div><span>Still to receive</span><b>${money(r2(pend))}</b></div><div><span>Loans</span><b>${ls.length}</b></div></div>
  <h3 style="margin:8px 0">Loans</h3>${ls.map(L=>`<div class="hist"><div class="t"><b>Loan #${L.id}</b><span>${money(L.amount)}</span></div><div class="s">${fmt(L.start)} · ${isDone(L)?(L.restructuredTo?'Restructured':'Completed'):'Balance '+money(outstanding(L))}</div></div>`).join('')}
+ <p class="small">The rating is private to you. It looks at every instalment that has fallen due: paid on or before the due date counts as on time.</p>
  <div class="row" style="margin-top:14px"><button class="soft" id="x">Close</button><button class="gold" id="sh">Show their loans</button></div>`,'side');
  $('x').onclick=closeSheet;
  $('sh').onclick=()=>{window._q=name;closeSheet();tab='loans';render()};
@@ -1095,44 +1122,178 @@ document.addEventListener('keydown',e=>{
  else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 });
 
+/* ====================== Model 0.9 additions ====================== */
+const STEPS=['Borrower','Loan','Terms','Review'];
+const maxMonths=a=>a>10000?24:12;               /* up to 12 months, or 24 for amounts above 10,000 */
+const feeEvery=()=>data.feeEvery!=null?data.feeEvery:5;
+const feeCap=()=>data.feeCap||0;
+/* ---------- time of day ---------- */
+const nowLocal=()=>{const d=new Date();return iso(d)+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
+const splitDT=v=>{v=v||nowLocal();return{date:v.slice(0,10),time:v.length>=16?v.slice(11,16):''}};
+const fmtTime=t=>{if(!t)return '';const p=t.split(':').map(Number),x=((p[0]%12)||12)+':'+pad(p[1])+' '+(p[0]<12?'AM':'PM');return data&&data.hiDigits?toHi(x):x};
+const fmtD=(d,t)=>fmt(d)+(t?', '+fmtTime(t):'');
+const fmtDT=(d,t,l)=>fmtL(d,l||'en')+(t?', '+fmtTime(t):'');
+/* ---------- new-loan wizard ---------- */
+function draftVal(k,def){const d=window._draft||{};return d[k]!=null&&d[k]!==''?d[k]:def}
+function draftLoan(){
+ const type=newType,amount=r2(Number(draftVal('nAmt',0)));
+ const dur=Number(draftVal('nDur',type==='months'?6:15)),rate=Number(draftVal('nRate',data.defRate!=null?data.defRate:DEF_RATE));
+ const aad=String(draftVal('nAad','')).replace(/\D/g,''),st=splitDT(draftVal('nStart',nowLocal()));
+ if(!(amount>0))return{error:'Enter a loan amount.',step:2};
+ if(aad&&aad.length!==12)return{error:'Aadhaar must have 12 digits, or leave it empty.',step:1};
+ if(type==='months'){const mm=maxMonths(amount);if(!(Number.isInteger(dur)&&dur>=1&&dur<=mm))return{error:'Months must be 1 to '+mm+(mm===12?' (24 for amounts above ₹10,000).':'.'),step:2}}
+ else if(!(Number.isInteger(dur)&&dur>=10&&dur<=30))return{error:'Days must be 10 to 30.',step:2};
+ if(!(rate>=0&&rate<=30))return{error:'Interest must be 0 to 30 percent.',step:3};
+ let dueDay=null;
+ if(type==='months'){dueDay=Number(draftVal('nDay',window._lastDay||DUE_DAY));if(!(Number.isInteger(dueDay)&&dueDay>=1&&dueDay<=28))return{error:'EMI day must be 1 to 28.',step:3}}
+ const L={name:String(draftVal('nName','')).trim(),phone:String(draftVal('nPhone','')).trim(),address:String(draftVal('nAddr','')).trim(),aadhaar:aad,rate,dueDay,type,amount,start:st.date,startTime:st.time,totalPaid:0,fees:{}};
+ if(type==='months'){L.months=dur;if(draftVal('nMethod','reducing')==='flat')L.method='flat'}else L.days=dur;
+ return{L};
+}
+function estimateHtml(L){
+ const sch=buildSchedule(L),ti=r2(sch.reduce((x,r)=>x+r.interest,0));
+ if(L.type==='days')return `Interest for ${L.days} days <b>${money(sch[0].interest)}</b><br>Total repayment <b>${money(sch[0].emi)}</b> in one payment on <b>${fmt(sch[0].due)}</b>`;
+ return `Monthly EMI <b>${money(sch[0].emi)}</b><br>Total interest <b>${money(ti)}</b> · Total repayment <b>${money(r2(L.amount+ti))}</b><br>First instalment on <b>${fmt(sch[0].due)}</b>, last on <b>${fmt(sch[sch.length-1].due)}</b>`;
+}
+function wizLive(){
+ saveDraft();
+ const l=$('durLbl');if(l&&newType==='months')l.textContent='Repayment period (1 to '+maxMonths(Number(draftVal('nAmt',0)))+' months)';
+ const p=$('prev');if(p){const r=draftLoan();p.innerHTML=r.error?esc(r.error):estimateHtml(r.L)}
+}
+function wizNext(){
+ saveDraft();const st=window._step||1,r=draftLoan();
+ if(r.error&&r.step<=st){toast(r.error);return}
+ window._step=st+1;window.scrollTo(0,0);render();
+}
+function wizBack(){saveDraft();window._step=Math.max(1,(window._step||1)-1);window.scrollTo(0,0);render()}
+/* ---------- borrower rating ---------- */
+/* date on which each instalment (with its fees) was fully covered, replaying the payments in date order */
+function payDates(L){
+ const rows=status(L),pays=data.history.filter(h=>h.loan===L.id).map(h=>({d:h.date,a:h.credit!=null?h.credit:h.paid,id:h.id})).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id-b.id);
+ let cum=0;const cums=pays.map(p=>cum=r2(cum+p.a));let need=0;
+ return rows.map(r=>{need=r2(need+r.need);const j=cums.findIndex(c=>c>=need-0.005);return{r,paidOn:j>=0?pays[j].d:null}});
+}
+function rateBorrower(ls){
+ const t=today();let n=0,on=0,lateSum=0,lateN=0,worst=0;
+ ls.forEach(L=>payDates(L).forEach(({r,paidOn})=>{
+  if(r.due>t||(!paidOn&&r.due===t))return;      /* not due yet, or due today and still open: do not judge */
+  const late=daysBetween(r.due,paidOn||t);n++;
+  if(late<=0)on++;else{lateSum+=late;lateN++;if(late>worst)worst=late}
+ }));
+ if(!n)return null;
+ const pct=on/n*100,avg=lateN?lateSum/lateN:0;
+ let score=pct;if(avg>15)score-=10;if(worst>30)score-=10;
+ const k=score>=99?5:score>=85?4:score>=60?3:score>=30?2:1;
+ return{k,label:['','Bad','Poor','Average','Good','Excellent'][k],n,on,late:n-on,pct,avg,worst};
+}
+/* ---------- colour themes ---------- */
+const PALETTES=[{id:'default',name:'Emerald & Gold',c:['#0f2a2a','#c9a24b']},{id:'ocean',name:'Ocean Blue',c:['#0d2b4a','#2e9de0']},{id:'purple',name:'Royal Purple',c:['#2a1745','#a77bf0']},{id:'sunset',name:'Sunset Orange',c:['#4a1f0d','#f28c28']},{id:'rose',name:'Rose',c:['#4a1530','#e8588b']},{id:'graphite',name:'Graphite',c:['#1c1f24','#8e9bab']},{id:'midnight',name:'Midnight & Gold',c:['#111111','#d4af37']}];
+function applyPalette(id){
+ document.documentElement.dataset.palette=id;try{localStorage.setItem('pcb_palette',id)}catch(e){}setThemeColor();
+}
+/* ---------- settings page ---------- */
+function clearHistoryAsk(){
+ confirmBox('Clear payment history?','This removes the list of payments only. Loan balances stay as they are, and you will no longer be able to undo earlier payments. You can undo the clearing for a few seconds afterwards.','Clear history',async()=>{
+  const old=data.history;data.history=[];await save();render();
+  toast('History cleared.',{label:'Undo',fn:async()=>{data.history=old;await save();render();toast('History restored.')}});
+ },true);
+}
+function viewSettings(){
+ const dark=document.documentElement.dataset.theme==='dark',pal=document.documentElement.dataset.palette||'default',cur=PALETTES.find(p=>p.id===pal)||PALETTES[0];
+ return `<div class="card"><h2>Appearance</h2>
+  <div class="setrow"><div><b>${dark?'Dark mode is on':'Light mode is on'}</b><div class="small">Dark is easier on the eyes at night</div></div><button class="soft" id="st_theme">${dark?'☀ Light':'☾ Dark'}</button></div>
+  <label style="margin-top:14px">Colour theme</label>
+  <div class="swatches">${PALETTES.map(p=>`<button class="sw${p.id===cur.id?' on':''}" data-pal="${p.id}" aria-label="${p.name}" title="${p.name}" style="background:linear-gradient(135deg,${p.c[0]} 50%,${p.c[1]} 50%)"></button>`).join('')}</div>
+  <div class="small">${cur.name}</div></div>
+ <div class="card"><h2>Lending</h2>
+  <div class="setrow"><div><b>Credit limit</b><div class="small">${money(data.limit)} · lent out ${money(usedLimit())}</div></div><button class="soft" id="st_limit">Change</button></div>
+  <label for="sr">Default interest per month (%)</label><input id="sr" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="${data.defRate!=null?data.defRate:DEF_RATE}">
+  <label for="sf">Late fee (₹)</label><input id="sf" type="number" inputmode="decimal" min="0" value="${feeOf()}">
+  <label for="sev">Repeat the late fee every (days)</label><input id="sev" type="number" inputmode="numeric" min="0" value="${feeEvery()}">
+  <p class="small" style="margin:5px 2px 0">The first fee is added the day after the due date, then again after every this many days until the instalment is paid. Use 0 to charge it only once.</p>
+  <label for="scap">Most late fees on one instalment (₹)</label><input id="scap" type="number" inputmode="decimal" min="0" value="${feeCap()}">
+  <p class="small" style="margin:5px 2px 0">Use 0 for no limit. A changed fee applies from now on; fees already added stay.</p></div>
+ <div class="card"><h2>You and messages</h2>
+  <label for="sn">Your name (printed on agreements and receipts)</label><input id="sn" value="${esc(data.lenderName||'')}" placeholder="Your name">
+  <label for="sm">Language for messages, receipts and statements</label><select id="sm"><option value="hi"${LNG()==='hi'?' selected':''}>हिंदी</option><option value="en"${LNG()==='en'?' selected':''}>English</option></select>
+  <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="sh" style="width:auto" ${data.hiDigits?'checked':''}>Show numbers in Hindi digits (₹५,०००)</label></div>
+ <div class="card"><h2>Security</h2>
+  <button class="soft full" id="st_pin" style="margin-top:0">🔒 Change PIN</button>
+  <button class="soft full" id="st_rec">🔑 New recovery code</button>
+  <label for="sa">Lock the app automatically when idle</label><select id="sa">${[[0,'Never'],[1,'After 1 minute'],[2,'After 2 minutes'],[5,'After 5 minutes'],[10,'After 10 minutes']].map(o=>`<option value="${o[0]}"${(data.autoLock!=null?data.autoLock:2)===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select>
+  <button class="soft full" id="st_lock">Lock app now</button></div>
+ <div class="card"><h2>Your data</h2>
+  <button class="soft full" id="st_backup" style="margin-top:0">⬇ Back up data</button>
+  <button class="soft full" id="st_restore">⬆ Restore backup</button>
+  <button class="soft full" id="st_csv">▦ Export to Excel (CSV)</button>
+  <button class="dangerB full" id="st_clear">🗑 Clear payment history</button></div>
+ <div class="card"><button class="soft full" id="st_about" style="margin-top:0">ⓘ About Personal Credit Bank</button></div>`;
+}
+function bindSettings(){
+ const sv=async m=>{await save();toast(m||'Saved.')};
+ $('st_theme').onclick=()=>{toggleTheme();render()};
+ document.querySelectorAll('[data-pal]').forEach(b=>b.onclick=()=>{applyPalette(b.dataset.pal);render()});
+ $('st_limit').onclick=limitSheet;
+ $('sr').onchange=async()=>{const r=Number($('sr').value);if(!(r>=0&&r<=30)){toast('Interest must be between 0 and 30 percent.');$('sr').value=data.defRate;return}data.defRate=r;await sv()};
+ $('sf').onchange=async()=>{const f=Number($('sf').value);if(!(f>=0)){toast('Late fee cannot be negative.');$('sf').value=feeOf();return}data.lateFee=r2(f);await sv()};
+ $('sev').onchange=async()=>{const e=Number($('sev').value);if(!(Number.isInteger(e)&&e>=0&&e<=365)){toast('Enter a whole number of days (0 to 365).');$('sev').value=feeEvery();return}data.feeEvery=e;await sv()};
+ $('scap').onchange=async()=>{const c=Number($('scap').value);if(!(c>=0)){toast('The limit cannot be negative.');$('scap').value=feeCap();return}data.feeCap=r2(c);await sv()};
+ $('sn').onchange=()=>{data.lenderName=$('sn').value.trim();sv()};
+ $('sm').onchange=()=>{data.msgLang=$('sm').value;sv()};
+ $('sh').onchange=async()=>{data.hiDigits=$('sh').checked;await save();render()};
+ $('sa').onchange=()=>{data.autoLock=Number($('sa').value);bump();sv()};
+ $('st_pin').onclick=pinSheet;
+ $('st_rec').onclick=()=>confirmBox('Make a new recovery code?','The old code stops working. You will see the new code once, so have paper ready.','Make new code',newRecoveryCode);
+ $('st_lock').onclick=lock;
+ $('st_backup').onclick=backup;$('st_restore').onclick=restoreSheet;$('st_csv').onclick=exportCsv;$('st_clear').onclick=clearHistoryAsk;
+ $('st_about').onclick=()=>{tab='about';window.scrollTo(0,0);render()};
+}
+/* ---------- about page ---------- */
+const ABOUT={
+ en:{purpose:'Personal Credit Bank helps you lend money to people you know and keep a clear, private record of every loan, instalment, late fee and payment. It works on your own phone, even without internet.',
+  what:['Loans with monthly EMIs (reducing or flat interest) or short loans of 10 to 30 days','Due-date reminders, late fees and one-tap WhatsApp messages','Receipts, statements, loan agreements with signatures, printable as PDF','Borrower profiles with a payment rating','Yearly report and Excel export'],
+  privacy:['Everything is saved only on this phone. Nothing is sent to any server.','Your data is locked with your PIN (AES-GCM encryption) and a recovery code.','Back up regularly: if the browser data is erased and you have no backup, the records are gone.'],
+  note:'This is a record-keeping tool. It is not a bank, no money moves through it, and it is not legal advice.'},
+ hi:{purpose:'Personal Credit Bank आपको जान-पहचान के लोगों को दिए उधार का साफ़ और निजी हिसाब रखने में मदद करता है: हर लोन, किस्त, देर शुल्क और भुगतान। यह आपके अपने फ़ोन पर चलता है, इंटरनेट के बिना भी।',
+  what:['महीने की EMI वाले लोन (घटते या फ़्लैट ब्याज पर) और 10 से 30 दिन के छोटे लोन','किस्त की याद, देर शुल्क और एक टैप में वॉट्सऐप संदेश','रसीद, हिसाब, दस्तख़त वाला लोन समझौता, PDF में प्रिंट','उधार लेने वाले का पेज और भुगतान की रेटिंग','साल की रिपोर्ट और Excel फ़ाइल'],
+  privacy:['सारा डेटा सिर्फ़ इसी फ़ोन में रहता है। कुछ भी किसी सर्वर पर नहीं जाता।','डेटा आपके PIN (AES-GCM एन्क्रिप्शन) और रिकवरी कोड से बंद रहता है।','नियमित बैकअप लीजिए: ब्राउज़र का डेटा मिट जाए और बैकअप न हो तो रिकॉर्ड चले जाएँगे।'],
+  note:'यह सिर्फ़ हिसाब रखने का साधन है। यह बैंक नहीं है, इसमें कोई पैसा नहीं चलता, और यह कानूनी सलाह नहीं है।'}
+};
+function viewAbout(){
+ const l=LNG(),A=ABOUT[l],hi=l==='hi';
+ return `<div class="card hero" style="text-align:center"><div class="logo bigLogo">PCB</div><h2 style="color:#fff;margin:12px 0 2px;font-size:21px">Personal Credit Bank</h2><div style="color:#cfe0de;font-size:14px">Model ${VERSION}</div></div>
+ <div class="card"><h2>${hi?'ऐप के बारे में':'About the app'}</h2><p style="margin:0;line-height:1.6">${A.purpose}</p></div>
+ <div class="card"><h2>${hi?'विवरण':'Details'}</h2>
+  <div class="abtrow"><span>${hi?'ऐप का नाम':'App name'}</span><b>Personal Credit Bank (PCB)</b></div>
+  <div class="abtrow"><span>${hi?'मॉडल':'Model'}</span><b>${VERSION}</b></div>
+  <div class="abtrow"><span>${hi?'बनाने वाले':'Developed by'}</span><b>Satish Kumar Verma</b></div>
+  <div class="abtrow"><span>${hi?'उद्देश्य':'Purpose'}</span><b style="text-align:right">${hi?'निजी लोन और भुगतान का हिसाब':'Personal loan and payment tracking'}</b></div>
+  <div class="abtrow"><span>${hi?'जारी':'Released'}</span><b>${hi?'दिसंबर 2026':'December 2026'}</b></div></div>
+ <div class="card"><h2>${hi?'क्या-क्या कर सकता है':'What it can do'}</h2><ul class="abtlist">${A.what.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><h2>${hi?'आपका डेटा और निजता':'Your data and privacy'}</h2><ul class="abtlist">${A.privacy.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><p class="small" style="margin:0;line-height:1.6">${A.note}</p></div>`;
+}
+
 /* ---------- menu ---------- */
 function openMenu(){
  sheet(`<h2>Menu<span class="verTag">Model ${VERSION}</span></h2>
  <button class="menuItem" data-m="home">◧ Dashboard</button>
- <button class="menuItem" data-m="limit">◈ Credit limit</button>
- <button class="menuItem" data-m="settings">⚙ Settings</button>
- <button class="menuItem" data-m="theme">${document.documentElement.dataset.theme==='dark'?'☀ Light mode':'☾ Dark mode'}</button>
  <button class="menuItem" data-m="history">↺ Payment history</button>
  <button class="menuItem" data-m="report">▤ Yearly report</button>
- <button class="menuItem" data-m="csv">▦ Export to Excel (CSV)</button>
- <button class="menuItem" data-m="pin">🔒 Change PIN</button>
- <button class="menuItem" data-m="recovery">🔑 New recovery code</button>
- <button class="menuItem" data-m="backup">⬇ Back up data</button>
- <button class="menuItem" data-m="restore">⬆ Restore backup</button>
- <button class="menuItem red" data-m="clear">🗑 Clear payment history</button>
+ <button class="menuItem" data-m="settings">⚙ Settings</button>
+ <button class="menuItem" data-m="about">ⓘ About</button>
  ${window._installEvt?'<button class="menuItem" data-m="install">⬇ Install app on this phone</button>':''}
  <button class="menuItem" data-m="lock">🔒 Lock app</button>`,'pop');
  $('menuBtn').classList.add('open');
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>menuAct(b.dataset.m));
 }
-
 function menuAct(m){
  closeSheet();
- if(m==='home'||m==='history'){tab=m;render()}
- else if(m==='limit')limitSheet();
- else if(m==='settings')settingsSheet();
- else if(m==='theme')toggleTheme();
+ if(m==='home'||m==='history'||m==='settings'||m==='about'){tab=m;window.scrollTo(0,0);render()}
  else if(m==='report')reportSheet();
- else if(m==='csv')exportCsv();
- else if(m==='recovery')confirmBox('Make a new recovery code?','The old code stops working. You will see the new code once, so have paper ready.','Make new code',newRecoveryCode);
- else if(m==='pin')pinSheet();
- else if(m==='backup')backup();
- else if(m==='restore')restoreSheet();
- else if(m==='clear')confirmBox('Clear payment history?','This removes the list of payments only. Loan balances stay as they are, and you will no longer be able to undo earlier payments. You can undo the clearing for a few seconds afterwards.','Clear history',async()=>{const old=data.history;data.history=[];await save();render();toast('History cleared.',{label:'Undo',fn:async()=>{data.history=old;await save();render();toast('History restored.')}})},true);
  else if(m==='install')installApp();
  else if(m==='lock')lock();
 }
-
 function limitSheet(){
  sheet(`<h2>Credit limit</h2><p class="muted">Lent out right now: ${money(usedLimit())}</p><label for="lim">New limit (₹)</label><input id="lim" type="number" inputmode="decimal" value="${data.limit}">
  <div class="row" style="margin-top:14px"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Save limit</button></div>`,'side');
@@ -1140,25 +1301,6 @@ function limitSheet(){
   if(!(v>0))return toast('Enter a valid limit.');
   if(v<usedLimit())return toast('The limit cannot be below '+money(usedLimit())+' already lent out.');
   data.limit=v;await save();closeSheet();toast('Limit updated.');render()};
-}
-function settingsSheet(){
- sheet(`<h2>Settings</h2>
- <label for="sn">Your name (printed on agreements and receipts)</label><input id="sn" value="${esc(data.lenderName||'')}" placeholder="Your name">
- <label for="sr">Default interest per month (%)</label><input id="sr" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="${data.defRate!=null?data.defRate:DEF_RATE}">
- <label for="sf">Late fee for each missed instalment (₹)</label><input id="sf" type="number" inputmode="decimal" min="0" value="${feeOf()}">
- <p class="small" style="margin-top:8px">A changed late fee applies to instalments that become late from now on. Fees already added stay as they are.</p>
- <label for="sm">Language for messages, receipts and statements</label><select id="sm"><option value="hi">हिंदी</option><option value="en">English</option></select>
- <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="sh" style="width:auto" ${data.hiDigits?'checked':''}>Show numbers in Hindi digits (₹५,०००)</label>
- <label for="sa">Lock the app automatically when idle</label><select id="sa"><option value="0">Never</option><option value="1">After 1 minute</option><option value="2">After 2 minutes</option><option value="5">After 5 minutes</option><option value="10">After 10 minutes</option></select>
- <p class="err" aria-live="polite" id="se"></p>
- <div class="row"><button class="soft" id="x">Cancel</button><button class="gold" id="ok">Save</button></div>`,'side');
- $('sm').value=LNG();$('sa').value=String(data.autoLock!=null?data.autoLock:2);
- $('x').onclick=closeSheet;
- $('ok').onclick=async()=>{const r=Number($('sr').value),f=Number($('sf').value);
-  if(!(r>=0&&r<=30))return $('se').textContent='Interest must be between 0 and 30 percent.';
-  if(!(f>=0))return $('se').textContent='Late fee cannot be negative.';
-  data.defRate=r;data.lateFee=r2(f);data.lenderName=$('sn').value.trim();data.msgLang=$('sm').value;data.autoLock=Number($('sa').value);data.hiDigits=$('sh').checked;
-  await save();closeSheet();bump();toast('Saved.');render()};
 }
 
 function pinSheet(){
@@ -1218,7 +1360,7 @@ window.addEventListener('appinstalled',()=>{window._installEvt=null;toast('PCB i
 async function installApp(){const e=window._installEvt;if(!e)return;e.prompt();await e.userChoice;window._installEvt=null}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 function lock(){
- clearTimeout(_idle);window._draft=null;window._q='';MK=null;store=null;data=fresh();$('overlay').innerHTML='';$('menuBtn').classList.remove('open');$('app').classList.add('hidden');$('lock').classList.remove('hidden');
+ clearTimeout(_idle);window._draft=null;window._step=1;window._q='';MK=null;store=null;data=fresh();$('overlay').innerHTML='';$('menuBtn').classList.remove('open');$('app').classList.add('hidden');$('lock').classList.remove('hidden');
  $('pin').value='';$('lockError').textContent='';$('lockTitle').textContent='Enter your PIN';$('lockText').textContent='Unlock to open Personal Credit Bank.';showForgot();
 }
 function showForgot(){$('forgotLink').classList.toggle('hidden',!localStorage.getItem(STORE))}
@@ -1226,10 +1368,9 @@ function enterApp(){$('lock').classList.add('hidden');$('app').classList.remove(
 function upgradeData(d){
  if(d.defRate==null)d.defRate=5;if(d.lateFee==null)d.lateFee=100;if(d.recovery===undefined)d.recovery=null;
  if(d.lenderName==null)d.lenderName='';if(d.msgLang==null)d.msgLang='hi';if(d.autoLock==null)d.autoLock=2;if(d.backupFrom==null)d.backupFrom=iso(new Date());
- if(d.hiDigits==null)d.hiDigits=false;
+ if(d.hiDigits==null)d.hiDigits=false;if(d.feeEvery==null)d.feeEvery=5;if(d.feeCap==null)d.feeCap=0;
  d.loans.forEach(l=>{if(l.rate==null)l.rate=5});return d;
 }
-
 async function unlock(){
  const pin=$('pin').value,err=$('lockError'),a=attState();
  if(a.n>=15){err.textContent='Too many wrong attempts. Tap Forgot PIN and use your recovery code.';shakeLock();return}
